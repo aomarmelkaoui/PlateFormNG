@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAE2C — منظومة الجيل الجديد | Province de Midelt</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --red:#C0392B;--red-dark:#922B21;--red-light:#FDECEA;
+  --navy:#0D1B2E;--navy2:#122038;--navy3:#1A3355;
+  --sky:#0EA5E9;--sky-light:#E0F2FE;
+  --teal:#0D9488;--teal-light:#CCFBF1;
+  --amber:#D97706;--amber-light:#FEF3C7;
+  --green:#059669;--green-light:#D1FAE5;
+  --purple:#7C3AED;--purple-light:#EDE9FE;
+  --bg:#DBEAFE;--white:#1E3A5F;
+  --text:#E8F4FF;--muted:#93C5FD;--border:#2D5280;
+  --sidebar:280px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);display:flex}
+
+/* ══ SIDEBAR ══ */
+aside{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--navy);
+  display:flex;flex-direction:column;
+  height:100vh;overflow:hidden;
+  box-shadow:4px 0 24px rgba(0,0,0,.25);
+  position:relative;z-index:10;
+}
+.sidebar-logo{
+  padding:1.1rem 1.2rem;
+  background:linear-gradient(135deg,var(--navy2),var(--navy3));
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:.75rem;
+}
+.logo-icon{
+  width:50px;height:50px;border-radius:10px;
+  background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22.5px;color:#fff;flex-shrink:0;
+}
+.logo-text h1{font-size:15px;font-weight:900;color:#fff;line-height:1.3}
+.logo-text p{font-size:12.5px;color:#93C5FD;font-weight:600;margin-top:3px;letter-spacing:.01em}
+
+.sidebar-section-label{
+  font-size:11.2px;font-weight:700;letter-spacing:.1em;
+  color:rgba(252,211,77,.5);text-transform:uppercase;
+  padding:.9rem 1.4rem .3rem;
+}
+.nav-btn{
+  display:flex;align-items:center;gap:.7rem;
+  width:calc(100% - 16px);margin:3px 8px;
+  padding:.7rem 1.1rem;
+  font-family:inherit;font-size:14px;font-weight:700;
+  color:#fcd34d;
+  background:linear-gradient(145deg,#1a3a6e,#122a54);
+  border:none;cursor:pointer;
+  border-right:none;
+  border-radius:10px;
+  transition:all .15s;text-align:right;
+  box-shadow:
+    3px 3px 6px rgba(0,0,0,.45),
+    -1px -1px 3px rgba(255,255,255,.06),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;
+  text-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+.nav-btn:hover{
+  background:linear-gradient(145deg,#1e4080,#163060);
+  color:#fef08a;
+  transform:translateY(-1px);
+  box-shadow:
+    4px 4px 10px rgba(0,0,0,.55),
+    -1px -1px 4px rgba(255,255,255,.08),
+    inset 0 1px 0 rgba(255,255,255,.1);
+}
+.nav-btn:active{
+  transform:translateY(1px);
+  box-shadow:
+    1px 1px 3px rgba(0,0,0,.5),
+    inset 0 2px 4px rgba(0,0,0,.3);
+}
+.nav-btn.active{
+  background:linear-gradient(145deg,#0c3060,#0a2248);
+  color:#fef08a;
+  font-weight:900;
+  box-shadow:
+    inset 2px 2px 5px rgba(0,0,0,.5),
+    inset -1px -1px 3px rgba(255,255,255,.04),
+    0 0 0 2px #fcd34d44;
+  transform:translateY(1px);
+}
+.nav-btn i{width:20px;font-size:16px;flex-shrink:0;color:#fcd34d;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.nav-btn.active i{color:#fef08a}
+.nav-btn:hover i{color:#fef08a}
+
+.nav-btn-data{
+  color:#fcd34d !important;
+  font-size:14.5px !important;
+  font-weight:800 !important;
+  background:linear-gradient(145deg,#2a2000,#1a1500) !important;
+  box-shadow:
+    3px 3px 6px rgba(0,0,0,.5),
+    -1px -1px 3px rgba(255,220,0,.05),
+    inset 0 1px 0 rgba(255,220,0,.1) !important;
+}
+.nav-btn-data i{color:#fcd34d !important;font-size:17px !important;}
+.nav-btn-data:hover{
+  background:linear-gradient(145deg,#3a2d00,#252000) !important;
+  color:#fef08a !important;
+  box-shadow:4px 4px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,0,.15) !important;
+}
+.nav-btn-data:hover i{color:#fef08a !important;}
+.nav-btn-data.active{
+  background:linear-gradient(145deg,#1a1200,#120e00) !important;
+  color:#fef08a !important;
+  box-shadow:inset 2px 2px 5px rgba(0,0,0,.6),0 0 0 2px #fcd34d66 !important;
+}
+
+.sidebar-footer{
+  padding:1rem 1.2rem;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-size:12.5px;color:rgba(252,211,77,.4);
+  text-align:center;
+}
+/* ══ MAIN ══ */
+.main-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  height:72.5px;background:#1B3461;
+  border-bottom:1px solid #2D5280;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;flex-shrink:0;
+  box-shadow:0 1px 8px rgba(0,0,0,.25);
+}
+.topbar-title{font-size:17.5px;font-weight:700;color:#E8F4FF}
+.topbar-meta{display:flex;align-items:center;gap:.8rem}
+.topbar-badge{
+  font-size:12.5px;font-weight:700;
+  padding:3px 10px;border-radius:100px;
+}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-sky{background:var(--sky-light);color:var(--sky)}
+.badge-teal{background:var(--teal-light);color:var(--teal)}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+
+.content-area{flex:1;overflow-y:auto;padding:1.5rem}
+.section{display:none}
+.section.active{display:block}
+
+/* ══ CARDS & KPI ══ */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:1.5rem}
+.kpi-card{
+  background:#1E3A5F;border-radius:12px;
+  padding:1.1rem 1.3rem;
+  border:1px solid #2D5280;
+  display:flex;flex-direction:column;gap:6px;
+  transition:box-shadow .2s;
+}
+.kpi-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between}
+.kpi-icon{
+  width:47.5px;height:47.5px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.kpi-num{font-size:32.5px;font-weight:900;line-height:1}
+.kpi-label{font-size:13.8px;color:#93C5FD;font-weight:500}
+.kpi-sub{font-size:12.5px;color:#64A0D0}
+
+.card{
+  background:#1E3A5F;border-radius:14px;
+  border:1px solid #2D5280;padding:1.3rem 1.5rem;
+  margin-bottom:1.2rem;
+}
+.card-title{
+  font-size:16.2px;font-weight:700;color:#E8F4FF;
+  margin-bottom:1rem;padding-bottom:.7rem;
+  border-bottom:1px solid #2D5280;
+  display:flex;align-items:center;gap:.5rem;
+}
+.card-title i{color:var(--sky)}
+
+/* Hero Banner */
+.hero-banner{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 60%,#1e4080 100%);
+  color:#fff;border-radius:16px;padding:1.5rem 2rem;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;
+}
+.hero-text h2{font-size:22.5px;font-weight:900;margin-bottom:.3rem}
+.hero-text p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.6;max-width:625px}
+.hero-stats{display:flex;gap:1.5rem;flex-shrink:0}
+.hs{text-align:center}
+.hs-num{font-size:27.5px;font-weight:900;color:var(--sky)}
+.hs-label{font-size:11.2px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em}
+
+/* Progress bars */
+.prog-wrap{margin-bottom:.9rem}
+.prog-head{display:flex;justify-content:space-between;margin-bottom:4px;font-size:14.4px;font-weight:500;color:#D4EBFF}
+.prog-bar{height:8.8px;background:#2D5280;border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;border-radius:100px;transition:width 1s ease}
+
+/* Domain tabs */
+.domain-tabs{display:flex;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap}
+.dtab{
+  padding:6px 14px;border-radius:8px;font-size:13.8px;font-weight:600;
+  cursor:pointer;border:1.5px solid var(--border);background:var(--white);
+  color:var(--muted);transition:all .18s;
+}
+.dtab.active,.dtab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid #2D5280}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead{background:#162E4D}
+th{padding:9px 14px;font-weight:700;font-size:13.1px;color:#93C5FD;border-bottom:1.5px solid #2D5280;white-space:nowrap;text-align:right}
+td{padding:9px 14px;border-bottom:.5px solid #2D5280;vertical-align:middle;color:#D4EBFF}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#243F6A}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:100px;font-weight:700}
+
+/* Forms */
+.form-card{background:#1E3A5F;border-radius:14px;border:1px solid #2D5280;padding:1.5rem;max-width:1025px;margin-bottom:1.2rem}
+.form-title{font-size:17.5px;font-weight:700;color:#E8F4FF;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid #2D5280;display:flex;align-items:center;gap:.6rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:1rem}
+.form-full{grid-column:1/-1}
+.field label{display:block;font-size:13.8px;font-weight:700;color:#93C5FD;margin-bottom:4px}
+.field input,.field select,.field textarea{
+  width:100%;padding:9px 12px;font-family:inherit;font-size:15.6px;
+  border:1.5px solid #2D5280;border-radius:8px;
+  background:#162E4D;color:#E8F4FF;outline:none;transition:border-color .18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);background:#1A3560}
+.field input::placeholder,.field textarea::placeholder{color:#5580A0}
+.field select option{background:#1E3A5F;color:#E8F4FF}
+.btn-submit{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--navy);color:#fff;border:none;border-radius:9px;
+  padding:10px 22px;font-family:inherit;font-size:15.6px;font-weight:700;
+  cursor:pointer;transition:background .18s;margin-top:.5rem;
+}
+.btn-submit:hover{background:var(--navy3)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#162E4D;color:#D4EBFF;border:1.5px solid #2D5280;border-radius:9px;
+  padding:9px 18px;font-family:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.btn-secondary:hover{background:#2D5280}
+
+/* Budget */
+.budget-ring-wrap{display:flex;align-items:center;gap:2rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.budget-legend{flex:1;min-width:250px}
+.bleg-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border);font-size:14.4px}
+.bleg-dot{width:12.5px;height:12.5px;border-radius:50%;flex-shrink:0}
+.bleg-label{flex:1;color:var(--text)}
+.bleg-amount{font-weight:700;color:var(--navy)}
+
+/* Indicators */
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ind-card{background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1.1rem 1.3rem;color:#D4EBFF}
+.ind-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.8rem;gap:.5rem}
+.ind-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.4}
+.ind-body{display:flex;align-items:baseline;gap:6px;margin-bottom:.6rem}
+.ind-val{font-size:35px;font-weight:900}
+.ind-target{font-size:13.8px;color:var(--muted)}
+
+/* AI Chat */
+.ai-wrap{background:#1E3A5F;border-radius:14px;border:1px solid #2D5280;overflow:hidden;max-width:1025px}
+.ai-head{background:var(--navy);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.6rem}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:#22d3ee;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-head-text{font-size:15.6px;font-weight:700;color:#fff}
+.ai-head-sub{font-size:12.5px;color:rgba(255,255,255,.5);margin-right:auto}
+.api-notice{background:#3D2A00;border:1px solid var(--amber);border-radius:10px;padding:1rem 1.2rem;margin:1rem;font-size:15px;color:#FCD34D}
+.api-notice.hidden{display:none}
+.api-notice strong{display:block;font-size:16.2px;margin-bottom:4px}
+.api-key-row{display:flex;gap:8px;margin-top:8px}
+.api-key-row input{flex:1;padding:8px 12px;border:1.5px solid var(--amber);border-radius:7px;font-family:monospace;font-size:13.8px;background:#fff;outline:none}
+.api-key-row button{background:var(--amber);color:#fff;border:none;border-radius:7px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:13.8px;font-weight:700;white-space:nowrap}
+.ai-messages{padding:1rem 1.2rem;min-height:250px;max-height:525px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#162E4D}
+.ai-bubble{max-width:82%;padding:9px 14px;border-radius:12px;font-size:15.6px;line-height:1.6}
+.ai-bubble.bot{background:#1E3A5F;color:#D4EBFF;border:1px solid #2D5280;align-self:flex-end;border-bottom-right-radius:3px}
+.ai-bubble.user{background:#0EA5E9;color:#fff;align-self:flex-start;border-bottom-left-radius:3px}
+.ai-thinking{font-size:15px;color:#93C5FD;align-self:flex-end;padding:4px 0;font-style:italic}
+.ai-input-row{display:flex;border-top:1px solid #2D5280;background:#1E3A5F}
+.ai-inp{flex:1;border:none;padding:12px 14px;font-family:inherit;font-size:15.6px;outline:none;background:transparent;color:#E8F4FF}
+.ai-inp::placeholder{color:#5580A0}
+.ai-send{background:var(--red);color:#fff;border:none;padding:0 20px;cursor:pointer;font-family:inherit;font-size:15.6px;font-weight:700;transition:background .18s;white-space:nowrap}
+.ai-send:hover{background:var(--red-dark)}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--navy);color:#fff;padding:10px 20px;border-radius:10px;font-size:15.6px;opacity:0;pointer-events:none;transition:all .3s;transform:translateY(10px)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+::-webkit-scrollbar{width:6.2px;height:6.2px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2D5280;border-radius:10px}
+
+/* Domain tabs */
+.domain-tabs{display:flex;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap}
+.dtab{
+  padding:6px 14px;border-radius:8px;font-size:13.8px;font-weight:600;
+  cursor:pointer;border:1.5px solid #2D5280;background:#162E4D;
+  color:#93C5FD;transition:all .18s;
+}
+.dtab.active,.dtab:hover{background:var(--sky);color:#fff;border-color:var(--sky)}
+.alert{border-radius:10px;padding:.8rem 1.1rem;font-size:15.6px;display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem}
+.alert-info{background:#163450;color:#93C5FD;border:1px solid #2D5280}
+.alert-success{background:#0D3528;color:#6EE7B7;border:1px solid #065f46}
+.alert-warn{background:#3D2A00;color:#FCD34D;border:1px solid #92400e}
+
+/* ══════════════════════════════════════
+   RESPONSIVE MOBILE — Complet
+   ══════════════════════════════════════ */
+
+/* Bouton hamburger — masqué sur desktop */
+.hamburger{
+  display:none;
+  background:none;border:none;cursor:pointer;
+  padding:6px;border-radius:8px;
+  color:#E8F4FF;font-size:22px;
+  line-height:1;transition:background .15s;
+  flex-shrink:0;
+}
+.hamburger:hover{background:rgba(255,255,255,.1)}
+
+/* Overlay sombre quand sidebar ouverte sur mobile */
+.sidebar-overlay{
+  display:none;
+  position:fixed;inset:0;z-index:90;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(2px);
+}
+.sidebar-overlay.show{display:block}
+
+/* ── Tablette (960px) ── */
+@media(max-width:960px){
+  html,body{overflow:hidden}
+
+  /* Sidebar en mini icônes */
+  aside{width:72px;flex-shrink:0}
+  .logo-text,.nav-btn span,.sidebar-section-label,.sidebar-footer p{display:none}
+  .sidebar-logo{justify-content:center;padding:.9rem .5rem}
+  .nav-btn{justify-content:center;padding:.7rem .5rem;margin:3px 4px;width:calc(100% - 8px)}
+  .nav-btn i{width:auto;font-size:18px}
+
+  /* Topbar */
+  .topbar{padding:0 .8rem;gap:.5rem}
+  .topbar-title{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-meta{gap:.4rem;flex-wrap:nowrap}
+  .topbar-badge{font-size:11px;padding:2px 7px}
+
+  /* Contenu */
+  .content-area{padding:1rem}
+  .hero-stats{display:none}
+  .hero-banner{padding:1rem 1.2rem}
+  .hero-text h2{font-size:18px}
+  .hero-text p{font-size:13px}
+
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi-num{font-size:26px}
+
+  /* Grilles 2 colonnes → 1 colonne */
+  [style*="grid-template-columns:1fr 1fr"],
+  [style*="grid-template-columns:2fr 1fr"],
+  [style*="grid-template-columns:1.2fr"],
+  [style*="grid-template-columns:1.4fr"]{
+    grid-template-columns:1fr !important;
+  }
+
+  .form-grid{grid-template-columns:1fr !important}
+  .form-full{grid-column:1/-1}
+
+  .ai-wrap{max-width:100%}
+  .form-card{max-width:100%}
+}
+
+/* ── Mobile (640px) — Sidebar en drawer ── */
+@media(max-width:640px){
+  html,body{overflow:hidden}
+
+  /* Sidebar cachée, devient drawer */
+  aside{
+    position:fixed;
+    top:0;right:-280px;
+    width:280px !important;height:100vh;
+    z-index:100;
+    transition:right .28s cubic-bezier(.4,0,.2,1);
+    overflow-y:auto;
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+  aside.open{right:0}
+
+  /* Afficher le texte de la sidebar dans le drawer */
+  .logo-text,
+  .nav-btn span,
+  .sidebar-section-label,
+  .sidebar-footer{display:block !important}
+  .sidebar-logo{justify-content:flex-start;padding:1rem 1.2rem}
+  .nav-btn{
+    justify-content:flex-start !important;
+    padding:.7rem 1.1rem !important;
+    margin:3px 8px !important;
+    width:calc(100% - 16px) !important;
+    text-align:right !important;
+  }
+  .nav-btn i{width:20px !important;font-size:16px !important}
+  .sidebar-footer{font-size:12px;padding:.8rem 1.2rem;text-align:center}
+
+  /* Main prend tout l'espace */
+  .main-wrap{width:100vw;margin-right:0}
+
+  /* Afficher hamburger */
+  .hamburger{display:flex;align-items:center;justify-content:center}
+
+  /* Topbar mobile */
+  .topbar{
+    padding:0 .7rem;
+    height:58px;
+    gap:.5rem;
+    justify-content:flex-start;
+  }
+  .topbar-title{font-size:13px;flex:1}
+  .topbar-meta{gap:.3rem}
+  .topbar-badge{
+    font-size:10px;padding:2px 6px;
+    /* Cacher certains badges sur très petit écran */
+  }
+  /* Cacher les badges décoratifs sauf le premier */
+  .topbar-meta .topbar-badge:nth-child(n+3){display:none}
+
+  /* Contenu */
+  .content-area{
+    padding:.75rem;
+    height:calc(100vh - 58px);
+    overflow-y:auto;
+  }
+
+  /* KPI 1 colonne sur très petit, 2 sur mobile standard */
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1rem}
+  .kpi-card{padding:.8rem 1rem}
+  .kpi-num{font-size:24px}
+  .kpi-label{font-size:12px}
+  .kpi-icon{width:38px;height:38px;font-size:16px}
+
+  /* Hero banner compact */
+  .hero-banner{
+    flex-direction:column;padding:1rem;
+    gap:.6rem;margin-bottom:1rem;border-radius:12px;
+  }
+  .hero-stats{display:none}
+  .hero-text h2{font-size:16px}
+  .hero-text p{font-size:12px;line-height:1.5}
+
+  /* Cards */
+  .card{padding:1rem;border-radius:11px;margin-bottom:.8rem}
+  .card-title{font-size:14px;margin-bottom:.7rem}
+
+  /* Toutes les grilles → 1 colonne */
+  [style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  .ind-grid{grid-template-columns:1fr}
+
+  /* Tables : scroll horizontal */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{font-size:13px;min-width:520px}
+  th,td{padding:7px 10px}
+
+  /* Forms */
+  .form-card{padding:1rem;border-radius:11px;max-width:100%}
+  .form-title{font-size:15px}
+  .form-grid{grid-template-columns:1fr !important;gap:10px}
+  .field input,.field select,.field textarea{font-size:15px;padding:9px 11px}
+  .field label{font-size:13px}
+
+  /* AI Chat */
+  .ai-wrap{border-radius:11px;max-width:100%}
+  .ai-messages{max-height:360px}
+  .ai-bubble{font-size:14px}
+  .ai-inp{font-size:15px;padding:10px 12px}
+  .ai-send{padding:0 14px;font-size:14px}
+
+  /* Boutons soumission */
+  .btn-submit,.btn-secondary{font-size:14px;padding:9px 16px}
+
+  /* Indicateurs */
+  .ind-card{padding:.9rem 1rem}
+  .ind-val{font-size:28px}
+  .ind-title{font-size:13px}
+
+  /* Budget ring */
+  .budget-ring-wrap{flex-direction:column;gap:1rem}
+
+  /* Toast en bas centré */
+  .toast{right:.5rem;left:.5rem;bottom:1rem;text-align:center}
+
+  /* Domain tabs */
+  .domain-tabs{gap:4px}
+  .dtab{font-size:12px;padding:5px 10px}
+
+  /* Progress bars */
+  .prog-head{font-size:13px}
+
+  /* Chart canvases : limiter la hauteur */
+  canvas{max-height:220px}
+}
+
+/* ── Très petit (375px) ── */
+@media(max-width:375px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .kpi-num{font-size:21px}
+  .topbar-title{font-size:12px}
+  .card-title{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay mobile -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside id="main-sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="logo-text">
+      <h1>شبكة مدارس الفرصة الثانية</h1>
+      <p>RAE2C — إقليم ميدلت</p>
+      <p style="font-size:13px;color:#fcd34d;font-weight:700;margin-top:4px">تصميم و تطوير المهندس عمر ملكاوي</p>
+    </div>
+  </div>
+
+  <nav style="flex:1;overflow-y:auto;padding:.5rem 0">
+    <div class="sidebar-section-label">الرصد والقيادة</div>
+    <button class="nav-btn active" onclick="show('dashboard',this)">
+      <i class="fa-solid fa-chart-pie"></i><span>لوحة القيادة الشاملة</span>
+    </button>
+    <button class="nav-btn" onclick="show('indicateurs',this)">
+      <i class="fa-solid fa-gauge-high"></i><span>إطار تتبع المؤشرات</span>
+    </button>
+    <button class="nav-btn" onclick="show('budget',this)">
+      <i class="fa-solid fa-coins"></i><span>الميزانية والنفقات</span>
+    </button>
+
+    <div class="sidebar-section-label">برامج العمل</div>
+    <button class="nav-btn" onclick="show('domaine1',this)">
+      <i class="fa-solid fa-eye"></i><span>المجال 1 — اليقظة التربوية</span>
+    </button>
+    <button class="nav-btn" onclick="show('domaine2',this)">
+      <i class="fa-solid fa-school"></i><span>المجال 2 — مراكز الفرصة الثانية</span>
+    </button>
+    <button class="nav-btn" onclick="show('domaine3',this)">
+      <i class="fa-solid fa-handshake"></i><span>المجال 3 — الإدماج والتتبع</span>
+    </button>
+
+    <div class="sidebar-section-label">استمارات البيانات</div>
+    <button class="nav-btn" onclick="show('form-apprentis',this)">
+      <i class="fa-solid fa-user-plus"></i><span>تسجيل يافع(ة) جديد</span>
+    </button>
+    <button class="nav-btn" onclick="show('form-assiduite',this)">
+      <i class="fa-solid fa-calendar-check"></i><span>تتبع الغياب والحضور</span>
+    </button>
+    <button class="nav-btn" onclick="show('form-budget-form',this)">
+      <i class="fa-solid fa-file-invoice-dollar"></i><span>رصد النفقات</span>
+    </button>
+    <button class="nav-btn" onclick="show('form-evaluations',this)">
+      <i class="fa-solid fa-user-shield"></i><span>التقييم والإدماج</span>
+    </button>
+    <button class="nav-btn" onclick="show('form-centres',this)">
+      <i class="fa-solid fa-people-group"></i><span>هيكلة الأطر والمراكز</span>
+    </button>
+
+    <div class="sidebar-section-label">استغلال البيانات</div>
+    <button class="nav-btn nav-btn-data" onclick="show('data-apprentis',this)">
+      <i class="fa-solid fa-users-viewfinder"></i><span>قائمة اليافعين المسجلين</span>
+    </button>
+    <button class="nav-btn nav-btn-data" onclick="show('data-assiduite',this)">
+      <i class="fa-solid fa-chart-bar"></i><span>تقارير الحضور والغياب</span>
+    </button>
+    <button class="nav-btn nav-btn-data" onclick="show('data-budget',this)">
+      <i class="fa-solid fa-sack-dollar"></i><span>تتبع النفقات الفعلية</span>
+    </button>
+    <button class="nav-btn nav-btn-data" onclick="show('data-evaluations',this)">
+      <i class="fa-solid fa-chart-line"></i><span>تقارير التداريب والإدماج</span>
+    </button>
+    <button class="nav-btn nav-btn-data" onclick="show('data-centres',this)">
+      <i class="fa-solid fa-id-card"></i><span>بطاقات المنشطين</span>
+    </button>
+
+    <div class="sidebar-section-label">الأدوات الذكية</div>
+    <button class="nav-btn" onclick="show('ai',this)">
+      <i class="fa-solid fa-robot"></i><span>الوكيل الذكي IA</span>
+    </button>
+    <button class="nav-btn" onclick="show('test-sheets',this)">
+      <i class="fa-solid fa-plug-circle-check"></i><span>اختبار الاتصال بـ Sheets</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">RAE2C © 2025-2026</div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<div class="main-wrap">
+  <div class="topbar">
+    <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="القائمة">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <h2 class="topbar-title" id="page-title">لوحة القيادة الشاملة والمؤشرات الاستراتيجية</h2>
+    <div class="topbar-meta">
+      <span class="topbar-badge badge-red">إقليم ميدلت</span>
+      <span class="topbar-badge badge-sky">4 مراكز</span>
+      <span class="topbar-badge badge-teal">الموسم 2025-2026</span>
+      <span class="topbar-badge badge-green" id="clock-badge">—</span>
+    </div>
+  </div>
+
+  <div class="content-area" id="main-content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div id="sec-dashboard" class="section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2>النظام الموحد لمدارس الجيل الجديد — مدارس الفرصة الثانية</h2>
+          <p>منصة رقمية متكاملة لتدبير وتتبع مراكز الفرصة الثانية والتأهيل المهني بإقليم ميدلت — 3 مجالات، 8 مراكز، ميزانية 1.200.000 درهم</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><div class="hs-num">60</div><div class="hs-label">مستفيداً مستهدفاً</div></div>
+          <div class="hs"><div class="hs-num">1.2M</div><div class="hs-label">درهم ميزانية</div></div>
+          <div class="hs"><div class="hs-num">80%</div><div class="hs-label">هدف الإدماج</div></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--sky)">4</div>
+              <div class="kpi-label">مراكز نشيطة</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--sky-light);color:var(--sky)"><i class="fa-solid fa-school"></i></div>
+          </div>
+          <div class="kpi-sub">ميدلت، أيت امغار، أيت ازدك، امرصيد</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--green)">60</div>
+              <div class="kpi-label">مستفيد/ة مسجل</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--green-light);color:var(--green)"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="kpi-sub">من أصل 120 مستهدفاً — 50%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--amber)">10</div>
+              <div class="kpi-label">منشط/ة تربوي/ة</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--amber-light);color:var(--amber)"><i class="fa-solid fa-chalkboard-user"></i></div>
+          </div>
+          <div class="kpi-sub">موزعون على 8 مراكز — تعويض 3000 د/شهر</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--red)">270K</div>
+              <div class="kpi-label">درهم — الموارد البشرية</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--red-light);color:var(--red)"><i class="fa-solid fa-money-bill-wave"></i></div>
+          </div>
+          <div class="kpi-sub">22.5% من الميزانية الإجمالية</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--teal)">3</div>
+              <div class="kpi-label">مجالات تدخل</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--teal-light);color:var(--teal)"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="kpi-sub">اليقظة — التأهيل — الإدماج</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-num" style="color:var(--purple)">9</div>
+              <div class="kpi-label">أشهر إنجاز</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--purple-light);color:var(--purple)"><i class="fa-solid fa-calendar-days"></i></div>
+          </div>
+          <div class="kpi-sub">أكتوبر 2025 → يونيو 2026</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-bar"></i> تقدم الإنجاز حسب المجال</div>
+          <div class="prog-wrap">
+            <div class="prog-head"><span>المجال 1 — اليقظة التربوية</span><span class="topbar-badge badge-sky">65%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:65%;background:var(--sky)"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-head"><span>المجال 2 — التأهيل بالمراكز</span><span class="topbar-badge badge-amber">48%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:48%;background:var(--amber)"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-head"><span>المجال 3 — الإدماج والتتبع</span><span class="topbar-badge badge-teal">30%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:30%;background:var(--teal)"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-head"><span>استهلاك الميزانية الإجمالي</span><span class="topbar-badge badge-red">41%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:41%;background:var(--red)"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-calendar-check"></i> لوحة القيادة الزمنية</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الهدف</th><th>الانطلاق</th><th>الآجال</th><th>الوضعية</th></tr></thead>
+              <tbody>
+                <tr><td>تنسيق اليقظة التربوية</td><td>أكتوبر</td><td>مستمر</td><td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td></tr>
+                <tr><td>التأهيل التربوي والكفايات</td><td>أكتوبر</td><td>يونيو</td><td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td></tr>
+                <tr><td>الأنشطة السوسيو-تربوية</td><td>نوفمبر</td><td>ماي</td><td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td></tr>
+                <tr><td>التأهيل المهني والورشات</td><td>نوفمبر</td><td>ماي</td><td><span class="tag" style="background:var(--amber-light);color:var(--amber)">قيد التنفيذ</span></td></tr>
+                <tr><td>التوجيه والمشروع الشخصي</td><td>يناير</td><td>يونيو</td><td><span class="tag" style="background:var(--amber-light);color:var(--amber)">قيد التنفيذ</span></td></tr>
+                <tr><td>التداريب الميدانية والإدماج</td><td>مارس</td><td>يونيو</td><td><span class="tag" style="background:var(--sky-light);color:var(--sky)">قريباً</span></td></tr>
+                <tr><td>تتبع الخريجين البعدي</td><td>يوليوز</td><td>مستمر</td><td><span class="tag" style="background:var(--border);color:var(--muted)">لم يبدأ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-building"></i> حالة المراكز الأربعة — الإعداديات المرتبطة</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>المركز</th><th>الإعداديات المرتبطة</th><th>المستفيدون</th><th>المنشطون</th><th>الورشات</th><th>نسبة الحضور</th><th>الوضعية</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>مركز ميدلت</strong></td>
+                <td style="font-size:10.5px;color:var(--muted)">مولاي يوسف | العياشي | مولاي ارشيد | الشهداء | الحسن الداخل</td>
+                <td>35</td><td>4</td><td>إعلاميات، حرف، طهي</td>
+                <td><div class="prog-bar" style="width:80px;display:inline-block"><div class="prog-fill" style="width:88%;background:var(--green)"></div></div> 88%</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>مركز أيت امغار</strong></td>
+                <td style="font-size:10.5px;color:var(--muted)">إعدادية أيت امغار</td>
+                <td>10</td><td>2</td><td>حرف محلية، نسيج</td>
+                <td><div class="prog-bar" style="width:80px;display:inline-block"><div class="prog-fill" style="width:82%;background:var(--green)"></div></div> 82%</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>مركز أيت ازدك</strong></td>
+                <td style="font-size:10.5px;color:var(--muted)">إعدادية القيروان</td>
+                <td>8</td><td>2</td><td>خياطة، طرز أمازيغي</td>
+                <td><div class="prog-bar" style="width:80px;display:inline-block"><div class="prog-fill" style="width:79%;background:var(--amber)"></div></div> 79%</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">نشيط</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>مركز امرصيد</strong></td>
+                <td style="font-size:10.5px;color:var(--muted)">إعدادية بوعياش</td>
+                <td>7</td><td>2</td><td>فلاحة، بيئة جبلية</td>
+                <td><div class="prog-bar" style="width:80px;display:inline-block"><div class="prog-fill" style="width:75%;background:var(--amber)"></div></div> 75%</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">متابعة</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- ══ CHARTS ROW 1 ══ -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+
+        <!-- مخطط الهدر المدرسي -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-bar" style="color:var(--red)"></i> نسب الهدر المدرسي — الإعداديات الثمانية</div>
+          <canvas id="chartHadr" height="200"></canvas>
+        </div>
+
+        <!-- مخطط دائري الميزانية -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-pie" style="color:var(--sky)"></i> توزيع الميزانية حسب البنود الرئيسية</div>
+          <canvas id="chartBudget" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- ══ CHARTS ROW 2 ══ -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+
+        <!-- مخطط الحضور الشهري -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-line" style="color:var(--green)"></i> تطور نسبة الحضور الشهري — 4 مراكز</div>
+          <canvas id="chartAssiduite" height="200"></canvas>
+        </div>
+
+        <!-- مخطط المستفيدين حسب المركز -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-column" style="color:var(--purple)"></i> توزيع المستفيدين حسب المركز والجنس</div>
+          <canvas id="chartBenef" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- ══ CHARTS ROW 3 ══ -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px">
+
+        <!-- مخطط تقدم المجالات الثلاثة شهرياً -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-area" style="color:var(--amber)"></i> تطور الإنجاز التراكمي حسب المجالات (أكتوبر — يونيو)</div>
+          <canvas id="chartProgression" height="180"></canvas>
+        </div>
+
+        <!-- مخطط دائري توزيع المستفيدين -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-venus-mars" style="color:var(--teal)"></i> توزيع المستفيدين — ذكور / إناث</div>
+          <canvas id="chartGender" height="180"></canvas>
+          <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:.8rem;font-size:11px">
+            <span><span style="display:inline-block;width:10px;height:10px;background:#0EA5E9;border-radius:50%;margin-left:4px"></span>إناث — 38 (63%)</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#7C3AED;border-radius:50%;margin-left:4px"></span>ذكور — 22 (37%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ INDICATEURS ══ -->
+<script>
+(function(){
+  // ── Chart.js CDN ──
+  if(window.Chart) initCharts(); else {
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    s.onload=initCharts; document.head.appendChild(s);
+  }
+
+  function initCharts(){
+    Chart.defaults.font.family="'Tajawal',sans-serif";
+    Chart.defaults.color='#93C5FD';
+    Chart.defaults.borderColor='#2D5280';
+
+    // ── 1. مخطط الهدر المدرسي (أعمدة مزدوجة) ──
+    new Chart(document.getElementById('chartHadr'),{
+      type:'bar',
+      data:{
+        labels:['مولاي يوسف','العياشي','مولاي ارشيد','أيت امغار','القيروان','الشهداء','الحسن الداخل','بوعياش'],
+        datasets:[
+          {label:'هدر الذكور %',data:[7.5,8.4,6.8,12.6,10.8,7.0,7.8,13.5],backgroundColor:'rgba(192,57,43,0.8)',borderRadius:5},
+          {label:'هدر الإناث %',data:[5.2,5.8,4.7,10.2,8.6,5.1,5.0,10.9],backgroundColor:'rgba(217,119,6,0.75)',borderRadius:5}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:13}}}},
+        scales:{
+          y:{beginAtZero:true,max:16,ticks:{callback:v=>v+'%',font:{size:13}},grid:{color:'#2D5280'}},
+          x:{ticks:{font:{size:11}},grid:{display:false}}
+        }
+      }
+    });
+
+    // ── 2. مخطط دائري الميزانية ──
+    new Chart(document.getElementById('chartBudget'),{
+      type:'doughnut',
+      data:{
+        labels:['موارد بشرية','إطعام','مصاريف تشغيل','تنقل','تنسيق','قدرات','تواصل','إشراف','مساعدة اجتماعية','تكوين','محاسبة'],
+        datasets:[{
+          data:[270000,350000,195000,96000,40000,80000,40000,40000,45000,24000,20000],
+          backgroundColor:['#C0392B','#E67E22','#8E44AD','#16A085','#27AE60','#2980B9','#F39C12','#2ECC71','#E74C3C','#3498DB','#1ABC9C'],
+          borderWidth:2,borderColor:'#fff'
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{
+          legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:6}},
+          tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed;const pct=((v/1200000)*100).toFixed(1);return ` ${v.toLocaleString('fr-MA')} د — ${pct}%`;}}}
+        },
+        cutout:'60%'
+      }
+    });
+
+    // ── 3. مخطط الحضور الشهري (خطي) ──
+    new Chart(document.getElementById('chartAssiduite'),{
+      type:'line',
+      data:{
+        labels:['أكتوبر','نوفمبر','دجنبر','يناير','فبراير','مارس','أبريل','ماي'],
+        datasets:[
+          {label:'مركز ميدلت',data:[92,90,88,85,88,91,89,87],borderColor:'#0EA5E9',backgroundColor:'rgba(14,165,233,.1)',fill:true,tension:.4,pointRadius:4},
+          {label:'مركز أيت امغار',data:[85,83,80,82,84,85,83,82],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.08)',fill:true,tension:.4,pointRadius:4},
+          {label:'مركز أيت ازدك',data:[80,78,75,79,81,80,79,78],borderColor:'#D97706',backgroundColor:'rgba(217,119,6,.08)',fill:true,tension:.4,pointRadius:4},
+          {label:'مركز امرصيد',data:[78,76,72,75,77,76,75,74],borderColor:'#7C3AED',backgroundColor:'rgba(124,58,237,.07)',fill:true,tension:.4,pointRadius:4}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:13}}}},
+        scales:{
+          y:{min:65,max:100,ticks:{callback:v=>v+'%',font:{size:13}},grid:{color:'#2D5280'}},
+          x:{ticks:{font:{size:13}},grid:{display:false}}
+        }
+      }
+    });
+
+    // ── 4. مخطط المستفيدين حسب المركز والجنس ──
+    new Chart(document.getElementById('chartBenef'),{
+      type:'bar',
+      data:{
+        labels:['مركز ميدلت','مركز أيت امغار','مركز أيت ازدك','مركز امرصيد'],
+        datasets:[
+          {label:'إناث',data:[22,6,5,5],backgroundColor:'rgba(14,165,233,0.8)',borderRadius:6},
+          {label:'ذكور',data:[13,4,3,2],backgroundColor:'rgba(124,58,237,0.75)',borderRadius:6}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:13}}}},
+        scales:{
+          y:{beginAtZero:true,ticks:{stepSize:5,font:{size:13}},grid:{color:'#2D5280'}},
+          x:{ticks:{font:{size:13}},grid:{display:false}}
+        }
+      }
+    });
+
+    // ── 5. مخطط تقدم المجالات (منطقة) ──
+    new Chart(document.getElementById('chartProgression'),{
+      type:'line',
+      data:{
+        labels:['أكتوبر','نوفمبر','دجنبر','يناير','فبراير','مارس','أبريل','ماي','يونيو'],
+        datasets:[
+          {label:'المجال 1 — اليقظة',data:[10,22,35,45,52,58,63,68,75],borderColor:'#0EA5E9',backgroundColor:'rgba(14,165,233,.12)',fill:true,tension:.4,pointRadius:3},
+          {label:'المجال 2 — التأهيل',data:[5,15,25,35,42,50,56,62,70],borderColor:'#D97706',backgroundColor:'rgba(217,119,6,.1)',fill:true,tension:.4,pointRadius:3},
+          {label:'المجال 3 — الإدماج',data:[0,0,5,10,18,25,32,42,55],borderColor:'#0D9488',backgroundColor:'rgba(13,148,136,.09)',fill:true,tension:.4,pointRadius:3}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:13}}}},
+        scales:{
+          y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:13}},grid:{color:'#2D5280'}},
+          x:{ticks:{font:{size:13}},grid:{display:false}}
+        }
+      }
+    });
+
+    // ── 6. مخطط الجنس (دائري صغير) ──
+    new Chart(document.getElementById('chartGender'),{
+      type:'pie',
+      data:{
+        labels:['إناث','ذكور'],
+        datasets:[{data:[38,22],backgroundColor:['#0EA5E9','#7C3AED'],borderWidth:3,borderColor:'#fff'}]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed} مستفيد(ة) — ${((ctx.parsed/60)*100).toFixed(0)}%`}}}
+      }
+    });
+  }
+})();
+</script>
+    <div id="sec-indicateurs" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-gauge-high"></i> إطار تتبع مؤشرات المشروع — Cadre de Suivi des Indicateurs</div>
+        <div class="alert alert-info" style="margin-bottom:1rem"><i class="fa-solid fa-circle-info"></i> القيمة المرجعية (Baseline) = 0 | السنة المرجعية: الموسم الدراسي 2024-2025</div>
+        <div class="ind-grid">
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">التلاميذ المرصودون المهددون بالانقطاع</div>
+              <span class="topbar-badge badge-sky">مجال 1</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--sky)">74</span><span class="ind-target">/ 120 مستهدفاً</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:62%;background:var(--sky)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">المصدر: تقارير خلايا اليقظة | لوائح نظام مسار</div>
+          </div>
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">نسبة انخفاض الهدر المدرسي بالإعداديات الشريكة</div>
+              <span class="topbar-badge badge-sky">مجال 1</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--sky)">12%</span><span class="ind-target">/ 85% مستهدفة</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:14%;background:var(--sky)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">تحسن نسبي — المتابعة مستمرة</div>
+          </div>
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">المستفيدون النشيطون في الورشات الرقمية والمهنية</div>
+              <span class="topbar-badge badge-amber">مجال 2</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--amber)">60</span><span class="ind-target">/ 60 مستهدفاً</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--amber)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">سجلات الحضور اليومية | بطاقات التقييم</div>
+          </div>
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">نسبة النجاح في اختبارات التصديق المهني</div>
+              <span class="topbar-badge badge-amber">مجال 2</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--amber)">72%</span><span class="ind-target">/ 90% مستهدفة</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:80%;background:var(--amber)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">تقارير اختبارات نهاية المجزوءات</div>
+          </div>
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">الخريجون المدمجون (تعليم، تكوين، شغل)</div>
+              <span class="topbar-badge badge-teal">مجال 3</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--teal)">18%</span><span class="ind-target">/ 80% مستهدفة</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:22%;background:var(--teal)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">قاعدة البيانات الرقمية — ملفات المشاريع الشخصية</div>
+          </div>
+          <div class="ind-card">
+            <div class="ind-header">
+              <div class="ind-title">عقود التداريب المبرمة مع المقاولات</div>
+              <span class="topbar-badge badge-teal">مجال 3</span>
+            </div>
+            <div class="ind-body"><span class="ind-val" style="color:var(--teal)">4</span><span class="ind-target">/ 15 عقداً مستهدفاً</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:27%;background:var(--teal)"></div></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:.5rem">عقود الشراكة مع الفاعلين الاقتصاديين</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-table"></i> الجدول التفصيلي لمؤشرات الأداء</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>النشاط</th><th>النتيجة المنتظرة</th><th>المؤشر</th><th>القيمة المرجعية</th><th>القيمة المنتظرة</th><th>المحقق حالياً</th><th>مصدر التحقق</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>التنسيق مع خلايا اليقظة</strong></td>
+                <td>رصد استباقي للمهددين بالانقطاع</td>
+                <td>عدد التلاميذ المرصودين</td>
+                <td>0</td>
+                <td>120</td>
+                <td><span class="tag" style="background:var(--sky-light);color:var(--sky)">74</span></td>
+                <td>تقارير اليقظة / مسار</td>
+              </tr>
+              <tr>
+                <td><strong>التأهيل التربوي بالمركز</strong></td>
+                <td>تمكين من الكفايات الأساسية</td>
+                <td>عدد المستفيدين النشيطين</td>
+                <td>0</td>
+                <td>60</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">60 ✓</span></td>
+                <td>سجلات الحضور</td>
+              </tr>
+              <tr>
+                <td><strong>التوجيه والمشروع الشخصي</strong></td>
+                <td>تيسير الإدماج الفعلي</td>
+                <td>نسبة الخريجين المدمجين</td>
+                <td>0%</td>
+                <td>80%</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">18%</span></td>
+                <td>قاعدة البيانات الرقمية</td>
+              </tr>
+              <tr>
+                <td><strong>عقود التداريب</strong></td>
+                <td>ربط مع النسيج الاقتصادي</td>
+                <td>عدد عقود التداريب</td>
+                <td>0</td>
+                <td>15 عقداً</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">4</span></td>
+                <td>عقود الشراكة</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BUDGET ══ -->
+    <div id="sec-budget" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-coins"></i> هيكل الميزانية الإجمالية — 1.200.000 درهم / 8 مراكز</div>
+        <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> تم توزيع الميزانية عبر 11 بنداً رئيسياً لضمان تغطية التسيير والدعم الاجتماعي للمراكز الثمانية بشكل متوازن</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem">
+          <div>
+            <div id="budget-visual" style="display:flex;flex-direction:column;gap:4px"></div>
+          </div>
+          <div class="tbl-wrap" style="height:fit-content">
+            <table>
+              <thead><tr><th>البند</th><th>المبلغ (درهم)</th><th>%</th></tr></thead>
+              <tbody id="budget-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DOMAINE 1 ══ -->
+    <div id="sec-domaine1" class="section">
+      <div class="hero-banner" style="background:linear-gradient(135deg,#0c4a6e,#0369a1)">
+        <div class="hero-text">
+          <h2>المجال الأول — مواكبة شبكة من الثانويات الإعدادية</h2>
+          <p>اليقظة التربوية والتدخل الاستباقي للحد من الهدر المدرسي بالإعداديات الشريكة</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><div class="hs-num">8</div><div class="hs-label">ثانويات إعدادية</div></div>
+          <div class="hs"><div class="hs-num">4510</div><div class="hs-label">إجمالي التلاميذ</div></div>
+          <div class="hs"><div class="hs-num">9.7%</div><div class="hs-label">متوسط نسبة الهدر</div></div>
+        </div>
+      </div>
+
+      <!-- جدول وضعية الهدر المدرسي -->
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> وضعية الهدر المدرسي والانقطاع بشبكة الإعداديات المستهدفة</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.2rem">
+          <div style="background:var(--sky-light);border-radius:10px;padding:.8rem 1rem;text-align:center">
+            <div style="font-size:22px;font-weight:900;color:var(--sky)">2590</div>
+            <div style="font-size:10px;color:#0369a1;font-weight:600">إجمالي الذكور</div>
+          </div>
+          <div style="background:#fce7f3;border-radius:10px;padding:.8rem 1rem;text-align:center">
+            <div style="font-size:22px;font-weight:900;color:#be185d">1960</div>
+            <div style="font-size:10px;color:#be185d;font-weight:600">إجمالي الإناث</div>
+          </div>
+          <div style="background:var(--red-light);border-radius:10px;padding:.8rem 1rem;text-align:center">
+            <div style="font-size:22px;font-weight:900;color:var(--red)">9.8%</div>
+            <div style="font-size:10px;color:var(--red);font-weight:600">متوسط هدر الذكور</div>
+          </div>
+          <div style="background:var(--amber-light);border-radius:10px;padding:.8rem 1rem;text-align:center">
+            <div style="font-size:22px;font-weight:900;color:var(--amber)">7.2%</div>
+            <div style="font-size:10px;color:var(--amber);font-weight:600">متوسط هدر الإناث</div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الإقليم/الجماعة</th>
+                <th>الثانوية الإعدادية</th>
+                <th>الذكور</th>
+                <th>الإناث</th>
+                <th>المجموع</th>
+                <th>نسبة هدر الذكور</th>
+                <th>نسبة هدر الإناث</th>
+                <th>مستوى المخاطرة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ميدلت</td>
+                <td><strong>مولاي يوسف</strong></td>
+                <td>420</td><td>380</td><td>800</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:47%;background:var(--amber)"></div></div>7.5%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:32%;background:var(--green)"></div></div>5.2%</div></td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">متوسط</span></td>
+              </tr>
+              <tr>
+                <td>ميدلت</td>
+                <td><strong>العياشي</strong></td>
+                <td>480</td><td>410</td><td>890</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:53%;background:var(--amber)"></div></div>8.4%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:36%;background:var(--green)"></div></div>5.8%</div></td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">متوسط</span></td>
+              </tr>
+              <tr>
+                <td>ميدلت</td>
+                <td><strong>مولاي ارشيد</strong></td>
+                <td>390</td><td>350</td><td>740</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:43%;background:var(--green)"></div></div>6.8%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:29%;background:var(--green)"></div></div>4.7%</div></td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">منخفض</span></td>
+              </tr>
+              <tr style="background:#fff7ed">
+                <td>أيت امغار</td>
+                <td><strong>أيت امغار</strong></td>
+                <td>210</td><td>180</td><td>390</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:79%;background:var(--red)"></div></div>12.6%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:64%;background:var(--amber)"></div></div>10.2%</div></td>
+                <td><span class="tag" style="background:var(--red-light);color:var(--red)">مرتفع ⚠</span></td>
+              </tr>
+              <tr style="background:#fff7ed">
+                <td>أيت ازدك</td>
+                <td><strong>القيروان</strong></td>
+                <td>290</td><td>240</td><td>530</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:68%;background:var(--amber)"></div></div>10.8%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:54%;background:var(--amber)"></div></div>8.6%</div></td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">مرتفع</span></td>
+              </tr>
+              <tr>
+                <td>ميدلت</td>
+                <td><strong>الشهداء</strong></td>
+                <td>440</td><td>390</td><td>830</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:44%;background:var(--green)"></div></div>7.0%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:32%;background:var(--green)"></div></div>5.1%</div></td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">منخفض</span></td>
+              </tr>
+              <tr>
+                <td>ميدلت</td>
+                <td><strong>الحسن الداخل</strong></td>
+                <td>510</td><td>460</td><td>970</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:49%;background:var(--amber)"></div></div>7.8%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:31%;background:var(--green)"></div></div>5.0%</div></td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">متوسط</span></td>
+              </tr>
+              <tr style="background:#fff1f2">
+                <td>امرصيد</td>
+                <td><strong>بوعياش</strong></td>
+                <td>180</td><td>150</td><td>330</td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:85%;background:var(--red)"></div></div>13.5%</div></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><div class="prog-bar" style="width:60px;display:inline-block"><div class="prog-fill" style="width:68%;background:var(--red)"></div></div>10.9%</div></td>
+                <td><span class="tag" style="background:var(--red-light);color:var(--red)">مرتفع جداً ⚠⚠</span></td>
+              </tr>
+              <tr style="background:var(--bg);font-weight:900">
+                <td colspan="2"><strong>المجموع الإجمالي</strong></td>
+                <td><strong>2590</strong></td><td><strong>1960</strong></td><td><strong>4550</strong></td>
+                <td><strong style="color:var(--red)">9.8%</strong></td>
+                <td><strong style="color:var(--amber)">7.2%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:.7rem;padding:.5rem .8rem;background:var(--bg);border-radius:7px">
+          <i class="fa-solid fa-circle-info" style="color:var(--sky);margin-left:.3rem"></i>
+          الصفوف المظللة بالبرتقالي/الأحمر تمثل الإعداديات ذات الأولوية القصوى للتدخل (نسبة هدر ≥ 10%) — مصدر البيانات: نظام مسار / السنة الدراسية السابقة
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-table"></i> برنامج العمل — التدابير والأنشطة والمؤشرات</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>التدابير</th><th>الأنشطة الرئيسية</th><th>العمليات الميدانية</th><th>المؤشرات</th><th>التقدم</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>التنسيق مع خلايا اليقظة</strong></td>
+                <td>اجتماعات دورية مع خلايا اليقظة | بروتوكول تبادل البيانات</td>
+                <td>حصر التلاميذ المتغيبين شهرياً | ورشات تشخيص الحالات</td>
+                <td>عدد الاجتماعات | نسبة التلاميذ المرصودين</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">65%</span></td>
+              </tr>
+              <tr>
+                <td><strong>التحسيس والتواصل</strong></td>
+                <td>حملات توعوية ميدانية | إنتاج دعائم تواصلية</td>
+                <td>أيام الأبواب المفتوحة | زيارات أسرية بالمناطق المستهدفة</td>
+                <td>عدد اللقاءات التحسيسية | عدد الأسر المستفيدة</td>
+                <td><span class="tag" style="background:var(--green-light);color:var(--green)">70%</span></td>
+              </tr>
+              <tr>
+                <td><strong>الأنشطة السوسيو-تربوية</strong></td>
+                <td>تفعيل أندية تربوية وثقافية | ورشات المهارات الرقمية</td>
+                <td>تجهيز فضاءات الأندية | مسابقات بين الإعداديات</td>
+                <td>عدد الأندية المفعلة | نسبة مشاركة المهددين بالانقطاع</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">55%</span></td>
+              </tr>
+              <tr>
+                <td><strong>المواكبة الفردية</strong></td>
+                <td>الدعم النفسي للحالات المعقدة | خطط مواكبة مخصصة</td>
+                <td>جلسات إنصات فردية مع مستشاري التوجيه | تتبع الغياب والنقاط</td>
+                <td>عدد جلسات المواكبة الفردية | نسبة استعادة الاستقرار الدراسي</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">60%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-handshake"></i> الاتفاقيات والشراكات المبرمة</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem"><i class="fa-solid fa-landmark" style="color:var(--sky);margin-left:.4rem"></i> المديرية الإقليمية لوزارة التربية الوطنية</div>
+            <div style="font-size:11px;color:var(--muted)">تفعيل اليقظة التربوية | تبادل لوائح التلاميذ المهددين | التدخل الاستباقي</div>
+            <span class="topbar-badge badge-green" style="margin-top:.5rem;display:inline-block">اتفاقية مبرمة</span>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem"><i class="fa-solid fa-building-columns" style="color:var(--purple);margin-left:.4rem"></i> معهد ICECD — تنمية القدرات والمواطنة</div>
+            <div style="font-size:11px;color:var(--muted)">تأطير الأندية السوسيو-تربوية | الدعم النفسي | كفايات الاستماع والمواكبة</div>
+            <span class="topbar-badge badge-purple" style="margin-top:.5rem;display:inline-block">شراكة نشيطة</span>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem"><i class="fa-solid fa-users" style="color:var(--teal);margin-left:.4rem"></i> جمعيات أمهات وآباء التلاميذ</div>
+            <div style="font-size:11px;color:var(--muted)">تعزيز التواصل مع الأسر | الوساطة الأسرية | حملات التوعية الميدانية</div>
+            <span class="topbar-badge badge-teal" style="margin-top:.5rem;display:inline-block">اتفاقية إطار</span>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem"><i class="fa-solid fa-school" style="color:var(--amber);margin-left:.4rem"></i> شبكة الإعداديات الشريكة — 8 مؤسسات</div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.8">
+              مولاي يوسف (ميدلت) | العياشي (ميدلت) | مولاي ارشيد (ميدلت)<br>
+              الشهداء (ميدلت) | الحسن الداخل (ميدلت) | أيت امغار (أيت امغار)<br>
+              القيروان (أيت ازدك) | بوعياش (امرصيد)
+            </div>
+            <span class="topbar-badge badge-amber" style="margin-top:.5rem;display:inline-block">8 إعداديات</span>
+            <span class="topbar-badge badge-red" style="margin-top:.5rem;display:inline-block">4550 تلميذ/ة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DOMAINE 2 ══ -->
+    <div id="sec-domaine2" class="section">
+      <div class="hero-banner" style="background:linear-gradient(135deg,#064e3b,#0f766e)">
+        <div class="hero-text">
+          <h2>المجال الثاني — التأهيل التربوي والمهني بمراكز الفرصة الثانية</h2>
+          <p>تمكين اليافعين من الكفايات الأساسية، المهارات الحياتية، والتأهيل المهني التطبيقي</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-table"></i> برنامج عمل مراكز الفرصة الثانية — موجز برنامج العمل</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>التدابير</th><th>الأنشطة</th><th>العمليات</th><th>المؤشرات</th><th>المدة</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>التأهيل التربوي وأنشطة التفتح</strong></td>
+                <td>دروس الدعم في المواد الأساسية | أنشطة ثقافية وفنية ورياضية</td>
+                <td>حصص مرنة ملائمة للمستويات | محترفات المسرح والموسيقى</td>
+                <td>عدد الساعات التعليمية | نسبة استعادة الكفايات الأساسية</td>
+                <td><span class="tag" style="background:var(--sky-light);color:var(--sky)">9 أشهر</span></td>
+              </tr>
+              <tr>
+                <td><strong>التأهيل الشخصي — المهارات الحياتية</strong></td>
+                <td>ورشات بناء الثقة بالنفس والتواصل | جلسات الدعم النفسي والاجتماعي</td>
+                <td>دورات تفاعلية حول Life Skills | جلسات إنصات وتوجيه فردية وجماعية</td>
+                <td>عدد ورشات المهارات الحياتية | نسبة التغير الإيجابي في السلوك</td>
+                <td><span class="tag" style="background:var(--sky-light);color:var(--sky)">9 أشهر</span></td>
+              </tr>
+              <tr>
+                <td><strong>التأهيل المهني النظري</strong></td>
+                <td>التكوين النظري حول المفاهيم المهنية | قواعد السلامة في العمل</td>
+                <td>مجزوءات التكوين المهني المعتمدة | زيارات استكشافية للمؤسسات المهنية</td>
+                <td>عدد المجزوءات الملقنة | نسبة النجاح في التقييمات</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">7 أشهر</span></td>
+              </tr>
+              <tr>
+                <td><strong>الورشات المهنية بالمركز</strong></td>
+                <td>التدريب العملي داخل الورشات | مشاريع تطبيقية مصغرة</td>
+                <td>تهيئة وتجهيز الورشات | تنفيذ مشاريع تطبيقية لترسيخ الكفايات</td>
+                <td>عدد المستفيدين في كل ورشة | عدد المشاريع التطبيقية المنجزة</td>
+                <td><span class="tag" style="background:var(--amber-light);color:var(--amber)">7 أشهر</span></td>
+              </tr>
+              <tr>
+                <td><strong>التوجيه والمشروع الشخصي</strong></td>
+                <td>مرافقة المستفيد في صياغة مشروعه | لقاءات مع مهنيين ومستشاري التوجيه</td>
+                <td>مقابلات فردية دورية | بطاقة تقنية وخطة عمل لكل مشروع</td>
+                <td>نسبة المستفيدين بملف مشروع شخصي | عدد جلسات التوجيه</td>
+                <td><span class="tag" style="background:var(--purple-light);color:var(--purple)">6 أشهر</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-tools"></i> الورشات المهنية المقترحة بالمركز المرجعي — مركز الجيل الجديد / تكوين وتأهيل المرأة</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">💻</div><div style="font-size:12px;font-weight:700;color:var(--navy)">الإعلاميات والمهارات الرقمية</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">أتمتة ذكية | مهارات رقمية أساسية | ريادة رقمية</div></div>
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">🧵</div><div style="font-size:12px;font-weight:700;color:var(--navy)">التدرج المهني والحرف المحلية</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">خياطة | طرز أمازيغي | نسيج | فخار | جلود</div></div>
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">🌱</div><div style="font-size:12px;font-weight:700;color:var(--navy)">المهارات الحياتية والريادة</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">ريادة الأعمال | مشاريع التشغيل الذاتي | التعاونيات</div></div>
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">🍳</div><div style="font-size:12px;font-weight:700;color:var(--navy)">الطهي والحلويات والضيافة</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">طبخ تقليدي | حلويات | خدمات الضيافة والسياحة</div></div>
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">🔨</div><div style="font-size:12px;font-weight:700;color:var(--navy)">البناء والنجارة والحدادة</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">بناء | ترميم | نجارة تقليدية وعصرية</div></div>
+          <div class="ind-card"><div style="font-size:20px;margin-bottom:.5rem">🌾</div><div style="font-size:12px;font-weight:700;color:var(--navy)">الفلاحة والبيئة الجبلية</div><div style="font-size:11px;color:var(--muted);margin-top:.3rem">زراعة جبلية | تربية النحل | الأعشاب الطبية</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DOMAINE 3 ══ -->
+    <div id="sec-domaine3" class="section">
+      <div class="hero-banner" style="background:linear-gradient(135deg,#3b0764,#6d28d9)">
+        <div class="hero-text">
+          <h2>المجال الثالث — الإدماج وتتبع مآل المتعلمين بعد التكوين</h2>
+          <p>تيسير إدماج الخريجين في التعليم النظامي أو التكوين المهني أو سوق الشغل وتتبعهم بعدياً</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-table"></i> تدابير الإدماج والمتابعة البعدية</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>التدابير</th><th>الأنشطة</th><th>العمليات</th><th>المؤشرات</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>التنسيق مع الجهات المستقبلة</strong></td>
+                <td>لقاءات تشاورية مع المشغلين والمعاهد | دليل الشركاء الاقتصاديين</td>
+                <td>عقد شراكات جديدة | يوم التوجيه والإدماج</td>
+                <td>عدد الاتفاقيات مع جهات الاستقبال | عدد الشركاء الاقتصاديين</td>
+              </tr>
+              <tr>
+                <td><strong>إرساء آلية رقمية للتتبع</strong></td>
+                <td>قاعدة بيانات رقمية للخريجين | خلية تتبع ومواكبة داخل المركز</td>
+                <td>رقمنة استمارات التتبع | اتصالات دورية كل 3-6 أشهر</td>
+                <td>منصة رقمية مفعلة | نسبة الخريجين في آلية التتبع</td>
+              </tr>
+              <tr>
+                <td><strong>استدامة الإدماج الفعلي</strong></td>
+                <td>دعم الخريجين لحل المشكلات المهنية | مواكبة مشاريع التشغيل الذاتي</td>
+                <td>زيارات ميدانية لمقرات عمل الخريجين | استشارات ورشات تنشيطية بعد التخرج</td>
+                <td>نسبة المستقرين بعد سنة | عدد المستفيدين من المواكبة البعدية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-handshake-angle"></i> شبكة الشركاء للإدماج</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem">OFPPT — معاهد التكوين المهني</div>
+            <div style="font-size:11px;color:var(--muted)">مقاعد بيداغوجية | شهادات التأهيل | التدرج المهني</div>
+            <div style="display:flex;gap:6px;margin-top:.5rem"><span class="topbar-badge badge-sky">شراكة مادية</span><span class="topbar-badge badge-teal">تكوينية</span></div>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem">ANAPEC — التشغيل والكفاءات</div>
+            <div style="font-size:11px;color:var(--muted)">ورشات التوجيه المهني | دعم التشغيل الذاتي | مواكبة البحث عن عمل</div>
+            <div style="display:flex;gap:6px;margin-top:.5rem"><span class="topbar-badge badge-green">مالية وتقنية</span></div>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem">غرف التجارة والصناعة التقليدية</div>
+            <div style="font-size:11px;color:var(--muted)">فضاءات التدريب الميداني | إدماج الخريجين | النسيج الاقتصادي المحلي</div>
+            <div style="display:flex;gap:6px;margin-top:.5rem"><span class="topbar-badge badge-amber">تداريب ميدانية</span></div>
+          </div>
+          <div class="ind-card">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:.4rem">ICECD والجمعيات الشريكة</div>
+            <div style="font-size:11px;color:var(--muted)">تمويلات دولية | أطر التنشيط | معدات الورشات الرقمية</div>
+            <div style="display:flex;gap:6px;margin-top:.5rem"><span class="topbar-badge badge-purple">دعم مالي وبشري</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FORM APPRENTIS ══ -->
+    <div id="sec-form-apprentis" class="section">
+      <div class="form-card">
+        <div class="form-title"><i class="fa-solid fa-user-plus" style="color:var(--sky)"></i> تقييد بيانات يافع(ة) جديد(ة) — Apprentis_Suivi</div>
+        <form onsubmit="submitForm(event,'Apprentis_Suivi')">
+          <div class="form-grid">
+            <div class="field"><label>الاسم الكامل</label><input type="text" name="الاسم الكامل" required placeholder="اسم العائلة والنسب"></div>
+            <div class="field"><label>رقم الهاتف</label><input type="tel" name="الهاتف" placeholder="06XXXXXXXX"></div>
+            <div class="field"><label>المركز المحلي</label>
+              <select name="المركز المحلي"><option>مركز ميدلت</option><option>مركز أيت امغار</option><option>مركز أيت ازدك</option><option>مركز امرصيد</option></select>
+            </div>
+            <div class="field"><label>الجنس</label><select name="الجنس"><option>أنثى</option><option>ذكر</option></select></div>
+            <div class="field"><label>السن</label><input type="number" name="السن" min="12" max="25" placeholder="العمر بالسنوات"></div>
+            <div class="field"><label>المؤسسة الأصلية</label>
+              <select name="المؤسسة الأصلية">
+              <option>إعدادية مولاي يوسف</option>
+              <option>إعدادية العياشي</option>
+              <option>إعدادية مولاي ارشيد</option>
+              <option>إعدادية أيت امغار</option>
+              <option>إعدادية القيروان</option>
+              <option>إعدادية الشهداء</option>
+              <option>إعدادية الحسن الداخل</option>
+              <option>إعدادية بوعياش</option>
+              <option>خارج المنظومة المدرسية</option>
+              <option>أخرى</option>
+            </select>
+            </div>
+            <div class="field"><label>تاريخ الانضمام</label><input type="date" name="تاريخ الانضمام"></div>
+            <div class="field"><label>التخصص المهني المستهدف</label><input type="text" name="التخصص" placeholder="مثال: خياطة، إعلاميات..."></div>
+            <div class="field"><label>وضعية المواظبة</label><select name="وضعية المواظبة"><option>منتظم</option><option>متابعة مستمرة</option><option>غياب مرتفع</option></select></div>
+            <div class="field"><label>ملاحظات</label><input type="text" name="ملاحظات" placeholder="ملاحظات اختيارية"></div>
+          </div>
+
+          <!-- ═══ حقل الصورة ═══ -->
+          <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid #2D5280">
+            <label style="display:block;font-size:13px;font-weight:700;color:#93C5FD;margin-bottom:.8rem">
+              <i class="fa-solid fa-camera" style="color:#0EA5E9;margin-left:.4rem"></i> صورة اليافع(ة) — اختياري
+            </label>
+            <div style="display:flex;align-items:flex-start;gap:1.2rem;flex-wrap:wrap">
+
+              <!-- منطقة السحب والإفلات -->
+              <div id="photo-drop-zone"
+                onclick="document.getElementById('photo-input').click()"
+                ondragover="event.preventDefault();this.style.borderColor='#0EA5E9'"
+                ondragleave="this.style.borderColor='#2D5280'"
+                ondrop="handlePhotoDrop(event)"
+                style="width:130px;height:160px;border:2px dashed #2D5280;border-radius:12px;
+                       display:flex;flex-direction:column;align-items:center;justify-content:center;
+                       cursor:pointer;background:#162E4D;transition:all .2s;flex-shrink:0">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size:28px;color:#2D5280;margin-bottom:.5rem"></i>
+                <span style="font-size:11px;color:#64A0D0;text-align:center;line-height:1.4">اضغط أو اسحب<br>الصورة هنا</span>
+                <span style="font-size:10px;color:#3d6080;margin-top:.3rem">JPG / PNG / WEBP</span>
+              </div>
+
+              <!-- معاينة الصورة -->
+              <div id="photo-preview-wrap" style="display:none;flex-direction:column;gap:.6rem">
+                <img id="photo-preview" style="width:130px;height:160px;object-fit:cover;border-radius:12px;border:2px solid #0EA5E9;box-shadow:0 4px 16px rgba(0,0,0,.4)">
+                <button type="button" onclick="clearPhoto()"
+                  style="background:#3d0f0f;color:#fca5a5;border:1px solid #ef4444;border-radius:7px;padding:5px 12px;font-family:inherit;font-size:11px;cursor:pointer">
+                  <i class="fa-solid fa-trash"></i> حذف الصورة
+                </button>
+              </div>
+
+              <!-- معلومات -->
+              <div style="flex:1;min-width:180px">
+                <div id="photo-info" style="font-size:12px;color:#64A0D0;line-height:1.8">
+                  <div><i class="fa-solid fa-circle-info" style="color:#0EA5E9;margin-left:.3rem"></i> الحجم الأقصى: <b style="color:#E8F4FF">2 MB</b></div>
+                  <div><i class="fa-solid fa-image" style="color:#0EA5E9;margin-left:.3rem"></i> الصيغ المقبولة: <b style="color:#E8F4FF">JPG, PNG, WEBP</b></div>
+                  <div><i class="fa-solid fa-link" style="color:#0EA5E9;margin-left:.3rem"></i> يُحفظ رابط الصورة في Google Sheets</div>
+                  <div style="margin-top:.5rem;padding:.5rem .7rem;background:#162E4D;border-radius:7px;border:1px solid #2D5280">
+                    <div style="font-size:11px;color:#93C5FD;margin-bottom:.3rem;font-weight:700">📌 ملاحظة :</div>
+                    <div style="font-size:11px;color:#64A0D0;line-height:1.6">الصورة تُحوَّل إلى Base64 وتُخزَّن مباشرة.<br>يمكن رؤيتها في قائمة اليافعين.</div>
+                  </div>
+                </div>
+                <div id="photo-status" style="margin-top:.5rem;font-size:12px;color:#6ee7b7;display:none">
+                  <i class="fa-solid fa-circle-check"></i> <span id="photo-status-text"></span>
+                </div>
+              </div>
+            </div>
+            <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handlePhotoSelect(this)">
+            <input type="hidden" name="الصورة" id="photo-base64-input">
+          </div>
+
+          <button type="submit" class="btn-submit" style="margin-top:1.2rem"><i class="fa-solid fa-cloud-arrow-up"></i> إرسال وحفظ فوري</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ FORM ASSIDUITE ══ -->
+    <div id="sec-form-assiduite" class="section">
+      <div class="form-card">
+        <div class="form-title"><i class="fa-solid fa-calendar-check" style="color:var(--teal)"></i> سجل المراقبة اليومية والمواظبة — Assiduite_Cours</div>
+        <form onsubmit="submitForm(event,'Assiduite_Cours')">
+          <div class="form-grid">
+            <div class="field"><label>تاريخ اليوم</label><input type="date" name="تاريخ اليوم" required></div>
+            <div class="field"><label>الاسم الكامل لليافع(ة)</label><input type="text" name="الاسم" required placeholder="الاسم الكامل"></div>
+            <div class="field"><label>المركز</label>
+              <select name="المركز"><option>مركز ميدلت</option><option>مركز أيت امغار</option><option>مركز أيت ازدك</option><option>مركز امرصيد</option></select>
+            </div>
+            <div class="field"><label>حالة الحضور</label>
+              <select name="حالة الحضور"><option>حاضر(ة)</option><option>غياب بعذر</option><option>غياب بدون عذر</option><option>تأخر</option></select>
+            </div>
+            <div class="field"><label>المؤسسة الأصلية</label>
+              <select name="المؤسسة الأصلية">
+                <option>إعدادية مولاي يوسف</option><option>إعدادية العياشي</option>
+                <option>إعدادية مولاي ارشيد</option><option>إعدادية أيت امغار</option>
+                <option>إعدادية القيروان</option><option>إعدادية الشهداء</option>
+                <option>إعدادية الحسن الداخل</option><option>إعدادية بوعياش</option>
+                <option>خارج المنظومة المدرسية</option><option>أخرى</option>
+              </select>
+            </div>
+            <div class="field"><label>الورشة أو الحصة</label><input type="text" name="الورشة" placeholder="نوع النشاط أو الحصة"></div>
+            <div class="field"><label>ملاحظات المنشط(ة)</label><input type="text" name="ملاحظات" placeholder="اختياري"></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-cloud-arrow-up"></i> تسجيل الحضور</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ FORM BUDGET ══ -->
+    <div id="sec-form-budget-form" class="section">
+      <div class="form-card">
+        <div class="form-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--amber)"></i> رصد النفقات والفواتير — Budget_Expenses</div>
+        <form onsubmit="submitForm(event,'Budget_Expenses')">
+          <div class="form-grid">
+            <div class="field"><label>التاريخ</label><input type="date" name="التاريخ" required></div>
+            <div class="field"><label>المركز</label>
+              <select name="المركز"><option>مركز ميدلت</option><option>مركز أيت امغار</option><option>مركز أيت ازدك</option><option>مركز امرصيد</option><option>مشترك — كل المراكز</option></select>
+            </div>
+            <div class="field"><label>الإعدادية المستفيدة</label>
+              <select name="الإعدادية المستفيدة">
+                <option>غير محدد / مشترك</option>
+                <option>إعدادية مولاي يوسف</option><option>إعدادية العياشي</option>
+                <option>إعدادية مولاي ارشيد</option><option>إعدادية أيت امغار</option>
+                <option>إعدادية القيروان</option><option>إعدادية الشهداء</option>
+                <option>إعدادية الحسن الداخل</option><option>إعدادية بوعياش</option>
+              </select>
+            </div>
+            <div class="field"><label>بند المصرف</label>
+              <select name="بند المصرف">
+                <option>تعويضات الموارد البشرية</option>
+                <option>بند الإطعام والتغذية</option>
+                <option>تعزيز القدرات التنظيمية</option>
+                <option>الإشراف والتتبع التربوي</option>
+                <option>التكوين المستمر</option>
+                <option>التنقل والزيارات الميدانية</option>
+                <option>التواصل والتحسيس</option>
+                <option>المساعدة الاجتماعية</option>
+                <option>الخدمات الصحية</option>
+                <option>مسك المحاسبة</option>
+                <option>مصاريف أخرى</option>
+              </select>
+            </div>
+            <div class="field"><label>المبلغ بالدرهم (DH)</label><input type="number" step="0.01" name="المبلغ" required placeholder="0.00"></div>
+            <div class="field form-full"><label>البيان التفصيلي</label><textarea rows="3" name="البيان" required placeholder="وصف دقيق للنفقة أو الفاتورة"></textarea></div>
+            <div class="field"><label>رقم الوصل أو الفاتورة</label><input type="text" name="رقم الوصل" placeholder="اختياري"></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-cloud-arrow-up"></i> إدراج النفقة</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ FORM EVALUATIONS ══ -->
+    <div id="sec-form-evaluations" class="section">
+      <div class="form-card">
+        <div class="form-title"><i class="fa-solid fa-user-shield" style="color:var(--purple)"></i> رصد التداريب وتتبع آفاق الإدماج — Evaluations_Stages</div>
+        <form onsubmit="submitForm(event,'Evaluations_Stages')">
+          <div class="form-grid">
+            <div class="field"><label>الاسم الكامل لليافع(ة)</label><input type="text" name="الاسم الكامل" required></div>
+            <div class="field"><label>الحرفة/التخصص المهني</label><input type="text" name="التخصص" required placeholder="مثال: خياطة، إعلاميات..."></div>
+            <div class="field"><label>المركز</label>
+              <select name="المركز"><option>مركز ميدلت</option><option>مركز أيت امغار</option><option>مركز أيت ازدك</option><option>مركز امرصيد</option></select>
+            </div>
+            <div class="field"><label>المؤسسة الأصلية لليافع(ة)</label>
+              <select name="المؤسسة الأصلية">
+                <option>إعدادية مولاي يوسف</option><option>إعدادية العياشي</option>
+                <option>إعدادية مولاي ارشيد</option><option>إعدادية أيت امغار</option>
+                <option>إعدادية القيروان</option><option>إعدادية الشهداء</option>
+                <option>إعدادية الحسن الداخل</option><option>إعدادية بوعياش</option>
+                <option>خارج المنظومة المدرسية</option><option>أخرى</option>
+              </select>
+            </div>
+            <div class="field"><label>المؤسسة المضيفة للتدريب</label><input type="text" name="المؤسسة المضيفة" placeholder="اسم المقاولة أو الورشة"></div>
+            <div class="field"><label>تاريخ بداية التدريب</label><input type="date" name="تاريخ البداية"></div>
+            <div class="field"><label>تاريخ النهاية المتوقع</label><input type="date" name="تاريخ النهاية"></div>
+            <div class="field"><label>آفاق الإدماج</label>
+              <select name="آفاق الإدماج">
+                <option>تشغيل لدى الغير</option>
+                <option>تشغيل ذاتي / مقاولة صغيرة</option>
+                <option>تعاونية إنتاجية</option>
+                <option>العودة للتكوين المهني OFPPT</option>
+                <option>استمرار التعلم النظامي</option>
+                <option>لا يزال في مرحلة التقييم</option>
+              </select>
+            </div>
+            <div class="field"><label>تقييم المشغل</label>
+              <select name="تقييم المشغل"><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>متوسط</option><option>ضعيف</option></select>
+            </div>
+            <div class="field form-full"><label>ملاحظات وتوصيات المواكب</label><textarea rows="2" name="الملاحظات" placeholder="توصيات مرحلية لتعزيز الكفايات أو تغيير المسار"></textarea></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-cloud-arrow-up"></i> تثبيت بيانات التدريب</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ FORM CENTRES ══ -->
+    <div id="sec-form-centres" class="section">
+      <div class="form-card">
+        <div class="form-title"><i class="fa-solid fa-people-group" style="color:var(--teal)"></i> هيكلة الأطر والمنشطين — Centres_Staff</div>
+        <form onsubmit="submitForm(event,'Centres_Staff')">
+          <div class="form-grid">
+            <div class="field"><label>الاسم الكامل للمنشط(ة)</label><input type="text" name="المنشط" required></div>
+            <div class="field"><label>تخصص التنشيط</label><input type="text" name="التخصص" required placeholder="مثال: إعلاميات، خياطة..."></div>
+            <div class="field"><label>المركز المكلف به</label>
+              <select name="المركز"><option>مركز ميدلت</option><option>مركز أيت امغار</option><option>مركز أيت ازدك</option><option>مركز امرصيد</option></select>
+            </div>
+            <div class="field"><label>الإعداديات المرتبطة بالتدخل</label>
+              <select name="الإعدادية المرتبطة">
+                <option>إعدادية مولاي يوسف</option><option>إعدادية العياشي</option>
+                <option>إعدادية مولاي ارشيد</option><option>إعدادية أيت امغار</option>
+                <option>إعدادية القيروان</option><option>إعدادية الشهداء</option>
+                <option>إعدادية الحسن الداخل</option><option>إعدادية بوعياش</option>
+                <option>جميع الإعداديات</option>
+              </select>
+            </div>
+            <div class="field"><label>نوع التعاقد</label>
+              <select name="نوع التعاقد"><option>تعاقد منشط تربوي</option><option>تعاقد منسق محلي</option><option>تفويض تأطير</option><option>متطوع/ة</option></select>
+            </div>
+            <div class="field"><label>التعويض الشهري (درهم)</label><input type="number" name="التعويض الشهري" placeholder="3000"></div>
+            <div class="field"><label>تاريخ الانطلاق</label><input type="date" name="تاريخ الانطلاق"></div>
+            <div class="field"><label>هاتف التواصل</label><input type="tel" name="الهاتف" placeholder="06XXXXXXXX"></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-cloud-arrow-up"></i> تسجيل الإطار التربوي</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ DATA APPRENTIS ══ -->
+    <div id="sec-data-apprentis" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-users-viewfinder"></i> قائمة اليافعين المسجلين — Apprentis_Suivi
+          <div style="display:flex;gap:8px;margin-right:auto">
+            <button onclick="loadSheet('apprentis')" class="btn-secondary" style="font-size:12px;padding:6px 14px"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            <button onclick="exportExcel('apprentis')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#0d3528;color:#6ee7b7;border-color:#059669"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            <button onclick="toggleCharts('apprentis')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#1e1b4b;color:#a5b4fc;border-color:#7C3AED"><i class="fa-solid fa-chart-pie"></i> مخططات</button>
+          </div>
+        </div>
+        <div id="charts-apprentis" style="display:none;margin-bottom:1.2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:1rem">
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-mars-and-venus" style="color:#0EA5E9;margin-left:.3rem"></i> توزيع الجنس</div>
+              <canvas id="chart-apprentis-gender" height="200"></canvas>
+            </div>
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-school" style="color:#0EA5E9;margin-left:.3rem"></i> التوزيع حسب المركز</div>
+              <canvas id="chart-apprentis-centre" height="200"></canvas>
+            </div>
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-check-circle" style="color:#059669;margin-left:.3rem"></i> وضعية المواظبة</div>
+              <canvas id="chart-apprentis-assiduite" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+        <div id="data-kpi-apprentis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem"></div>
+        <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap;align-items:center">
+          <input id="filter-apprentis" oninput="filterTable('apprentis')" placeholder="🔍 بحث في الأسماء أو المراكز..." style="flex:1;padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;min-width:200px;outline:none">
+          <select id="filter-centre-apprentis" onchange="filterTable('apprentis')" style="padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;outline:none">
+            <option value="">كل المراكز</option>
+            <option>مركز ميدلت</option><option>مركز أيت امغار</option>
+            <option>مركز أيت ازدك</option><option>مركز امرصيد</option>
+          </select>
+          <span id="search-count-apprentis" style="font-size:12px;color:#93C5FD;white-space:nowrap"></span>
+        </div>
+        <div id="tbl-apprentis" class="tbl-wrap"><div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات...</div></div>
+      </div>
+    </div>
+
+    <!-- ══ DATA ASSIDUITE ══ -->
+    <div id="sec-data-assiduite" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-chart-bar"></i> تقارير الحضور والغياب — Assiduite_Cours
+          <div style="display:flex;gap:8px;margin-right:auto">
+            <button onclick="loadSheet('assiduite')" class="btn-secondary" style="font-size:12px;padding:6px 14px"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            <button onclick="exportExcel('assiduite')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#0d3528;color:#6ee7b7;border-color:#059669"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            <button onclick="toggleCharts('assiduite')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#1e1b4b;color:#a5b4fc;border-color:#7C3AED"><i class="fa-solid fa-chart-pie"></i> مخططات</button>
+          </div>
+        </div>
+        <div id="charts-assiduite" style="display:none;margin-bottom:1.2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-chart-pie" style="color:#059669;margin-left:.3rem"></i> توزيع حالات الحضور</div>
+              <canvas id="chart-assiduite-etat" height="220"></canvas>
+            </div>
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-school" style="color:#0EA5E9;margin-left:.3rem"></i> الحضور حسب المركز</div>
+              <canvas id="chart-assiduite-centre" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+        <div id="data-kpi-assiduite" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem"></div>
+        <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap;align-items:center">
+          <input id="filter-assiduite" oninput="filterTable('assiduite')" placeholder="🔍 بحث..." style="flex:1;padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;outline:none">
+          <select id="filter-etat-assiduite" onchange="filterTable('assiduite')" style="padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;outline:none">
+            <option value="">كل الحالات</option>
+            <option>حاضر(ة)</option><option>غياب بعذر</option><option>غياب بدون عذر</option><option>تأخر</option>
+          </select>
+          <span id="search-count-assiduite" style="font-size:12px;color:#93C5FD;white-space:nowrap"></span>
+        </div>
+        <div id="tbl-assiduite" class="tbl-wrap"><div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات...</div></div>
+      </div>
+    </div>
+
+    <!-- ══ DATA BUDGET ══ -->
+    <div id="sec-data-budget" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-sack-dollar"></i> تتبع النفقات الفعلية — Budget_Expenses
+          <div style="display:flex;gap:8px;margin-right:auto">
+            <button onclick="loadSheet('budget')" class="btn-secondary" style="font-size:12px;padding:6px 14px"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            <button onclick="exportExcel('budget')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#0d3528;color:#6ee7b7;border-color:#059669"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            <button onclick="toggleCharts('budget')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#1e1b4b;color:#a5b4fc;border-color:#7C3AED"><i class="fa-solid fa-chart-pie"></i> مخططات</button>
+          </div>
+        </div>
+        <div id="charts-budget" style="display:none;margin-bottom:1.2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-chart-pie" style="color:#D97706;margin-left:.3rem"></i> النفقات حسب البند</div>
+              <canvas id="chart-budget-bund" height="240"></canvas>
+            </div>
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-chart-bar" style="color:#ef4444;margin-left:.3rem"></i> النفقات حسب المركز</div>
+              <canvas id="chart-budget-centre" height="240"></canvas>
+            </div>
+          </div>
+        </div>
+        <div id="data-kpi-budget" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem"></div>
+        <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap;align-items:center">
+          <input id="filter-budget" oninput="filterTable('budget')" placeholder="🔍 بحث في البند أو البيان..." style="flex:1;padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;outline:none">
+          <span id="search-count-budget" style="font-size:12px;color:#93C5FD;white-space:nowrap"></span>
+        </div>
+        <div id="tbl-budget" class="tbl-wrap"><div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات...</div></div>
+      </div>
+    </div>
+
+    <!-- ══ DATA EVALUATIONS ══ -->
+    <div id="sec-data-evaluations" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-chart-line"></i> تقارير التداريب والإدماج — Evaluations_Stages
+          <div style="display:flex;gap:8px;margin-right:auto">
+            <button onclick="loadSheet('evaluations')" class="btn-secondary" style="font-size:12px;padding:6px 14px"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            <button onclick="exportExcel('evaluations')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#0d3528;color:#6ee7b7;border-color:#059669"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            <button onclick="toggleCharts('evaluations')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#1e1b4b;color:#a5b4fc;border-color:#7C3AED"><i class="fa-solid fa-chart-pie"></i> مخططات</button>
+          </div>
+        </div>
+        <div id="charts-evaluations" style="display:none;margin-bottom:1.2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-chart-pie" style="color:#7C3AED;margin-left:.3rem"></i> آفاق الإدماج</div>
+              <canvas id="chart-eval-integration" height="220"></canvas>
+            </div>
+            <div style="background:#162E4D;border-radius:12px;border:1px solid #2D5280;padding:1rem">
+              <div style="font-size:12px;font-weight:700;color:#93C5FD;margin-bottom:.6rem"><i class="fa-solid fa-star" style="color:#D97706;margin-left:.3rem"></i> تقييم المشغلين</div>
+              <canvas id="chart-eval-rating" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+        <div id="data-kpi-evaluations" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem"></div>
+        <div style="display:flex;gap:10px;margin-bottom:1rem;align-items:center">
+          <input id="filter-evaluations" oninput="filterTable('evaluations')" placeholder="🔍 بحث..." style="flex:1;padding:9px 14px;border:1.5px solid #2D5280;border-radius:9px;background:#162E4D;color:#E8F4FF;font-family:inherit;font-size:13px;outline:none">
+          <span id="search-count-evaluations" style="font-size:12px;color:#93C5FD;white-space:nowrap"></span>
+        </div>
+        <div id="tbl-evaluations" class="tbl-wrap"><div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات...</div></div>
+      </div>
+    </div>
+
+    <!-- ══ DATA CENTRES ══ -->
+    <div id="sec-data-centres" class="section">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-id-card"></i> بطاقات المنشطين والأطر — Centres_Staff
+          <div style="display:flex;gap:8px;margin-right:auto">
+            <button onclick="loadSheet('centres')" class="btn-secondary" style="font-size:12px;padding:6px 14px"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            <button onclick="exportExcel('centres')" class="btn-secondary" style="font-size:12px;padding:6px 14px;background:#0d3528;color:#6ee7b7;border-color:#059669"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          </div>
+        </div>
+        <div id="data-kpi-centres" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem"></div>
+        <div id="tbl-centres" class="tbl-wrap"><div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات...</div></div>
+      </div>
+    </div>
+
+    <!-- ══ TEST SHEETS ══ -->
+    <div id="sec-test-sheets" class="section">
+      <div class="card" style="max-width:700px">
+        <div class="card-title"><i class="fa-solid fa-plug-circle-check"></i> اختبار الاتصال المباشر بـ Google Sheets</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.2rem">
+          <div style="background:#162E4D;border-radius:10px;padding:1rem 1.2rem;border:1px solid #2D5280">
+            <div style="font-size:11px;color:#93C5FD;margin-bottom:.3rem;font-weight:700">🔗 WebApp URL</div>
+            <div style="font-size:10px;color:#64A0D0;word-break:break-all;font-family:monospace">AKfycbwRPk-UYwULsN4X...</div>
+            <span style="font-size:10px;background:#0d3528;color:#6ee7b7;padding:2px 8px;border-radius:100px;margin-top:.4rem;display:inline-block;font-weight:700">✅ مُفعَّل</span>
+          </div>
+          <div style="background:#162E4D;border-radius:10px;padding:1rem 1.2rem;border:1px solid #2D5280">
+            <div style="font-size:11px;color:#93C5FD;margin-bottom:.3rem;font-weight:700">📊 Google Sheets</div>
+            <div style="font-size:10px;color:#64A0D0">Base-Donnees — 5 فيشات</div>
+            <a href="https://docs.google.com/spreadsheets/d/1S8-3yEk8_6K9b1gEwdzMyk061JXXygrrT2726OXDBI4/edit" target="_blank"
+              style="font-size:10px;background:#1B3461;color:#38bdf8;padding:2px 8px;border-radius:100px;margin-top:.4rem;display:inline-block;font-weight:700;text-decoration:none">
+              🔗 فتح الملف
+            </a>
+          </div>
+        </div>
+
+        <div style="background:#162E4D;border-radius:12px;padding:1.2rem 1.4rem;border:1px solid #2D5280;margin-bottom:1rem">
+          <div style="font-size:14px;font-weight:700;color:#E8F4FF;margin-bottom:.5rem">🧪 اختبار تلقائي شامل</div>
+          <div style="font-size:12.5px;color:#93C5FD;margin-bottom:1rem;line-height:1.7">
+            سيُرسل سطر بيانات اختبارية إلى فيشة <b style="color:#E8F4FF">Apprentis_Suivi</b> في Google Sheets.<br>
+            إذا نجح الاختبار، ستجد الصف في آخر الفيشة.
+          </div>
+          <button id="test-conn-btn" onclick="testConnection()"
+            style="background:#0EA5E9;color:#fff;border:none;border-radius:10px;padding:11px 24px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px">
+            <i class="fa-solid fa-plug"></i> تشغيل اختبار الاتصال
+          </button>
+          <div id="test-conn-status"></div>
+        </div>
+
+        <div style="background:#162E4D;border-radius:12px;padding:1.2rem 1.4rem;border:1px solid #2D5280">
+          <div style="font-size:13px;font-weight:700;color:#E8F4FF;margin-bottom:.8rem">📋 الفيشات المربوطة بالاستمارات</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#1E3A5F;border-radius:8px">
+              <span style="font-size:12.5px;color:#E8F4FF"><i class="fa-solid fa-user-plus" style="color:#0EA5E9;margin-left:.4rem"></i> تسجيل يافع</span>
+              <span style="font-size:11px;color:#6ee7b7;font-weight:700;font-family:monospace">Apprentis_Suivi</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#1E3A5F;border-radius:8px">
+              <span style="font-size:12.5px;color:#E8F4FF"><i class="fa-solid fa-calendar-check" style="color:#059669;margin-left:.4rem"></i> الغياب والحضور</span>
+              <span style="font-size:11px;color:#6ee7b7;font-weight:700;font-family:monospace">Assiduite_Cours</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#1E3A5F;border-radius:8px">
+              <span style="font-size:12.5px;color:#E8F4FF"><i class="fa-solid fa-coins" style="color:#D97706;margin-left:.4rem"></i> رصد النفقات</span>
+              <span style="font-size:11px;color:#6ee7b7;font-weight:700;font-family:monospace">Budget_Expenses</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#1E3A5F;border-radius:8px">
+              <span style="font-size:12.5px;color:#E8F4FF"><i class="fa-solid fa-user-shield" style="color:#7C3AED;margin-left:.4rem"></i> التقييم والإدماج</span>
+              <span style="font-size:11px;color:#6ee7b7;font-weight:700;font-family:monospace">Evaluations_Stages</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#1E3A5F;border-radius:8px">
+              <span style="font-size:12.5px;color:#E8F4FF"><i class="fa-solid fa-people-group" style="color:#0D9488;margin-left:.4rem"></i> هيكلة الأطر</span>
+              <span style="font-size:11px;color:#6ee7b7;font-weight:700;font-family:monospace">Centres_Staff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ AI ══ -->
+    <div id="sec-ai" class="section">
+      <div class="api-notice" id="api-notice">
+        <strong>🔑 تفعيل الوكيل الذكي — Agent IA RAE2C</strong>
+        أدخل مفتاح Anthropic API لتشغيل الوكيل الذكي المخصص لمشروع RAE2C إقليم ميدلت. يُحفظ محلياً فقط.
+        <div class="api-key-row">
+          <input type="password" id="api-key-input" placeholder="sk-ant-api03-...">
+          <button onclick="saveApiKey()">تفعيل</button>
+        </div>
+      </div>
+      <div class="ai-wrap">
+        <div class="ai-head">
+          <div class="ai-dot"></div>
+          <div>
+            <div class="ai-head-text">الوكيل الذكي — مستشار RAE2C | إقليم ميدلت</div>
+          </div>
+          <span class="ai-head-sub">يعمل بنموذج Claude Sonnet</span>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-bubble bot">مرحباً بكم في نظام RAE2C الذكي لإقليم ميدلت. أنا وكيلكم المتخصص في متابعة مشاريع مدارس الفرصة الثانية الجيل الجديد. يمكنني مساعدتكم في: تحليل المؤشرات، تتبع الميزانية، استشارات برامج العمل، وتوجيهات الإدماج المهني. ما الذي يمكنني مساعدتكم فيه؟</div>
+        </div>
+        <div class="ai-input-row">
+          <input class="ai-inp" id="ai-input" placeholder="اطرح سؤالك على الوكيل الذكي..." onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="ai-send" onclick="sendAI()">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content-area -->
+</div><!-- end main-wrap -->
+
+<!-- ══ MODAL ÉDITION ══ -->
+<div id="edit-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:1rem">
+  <div style="background:#1E3A5F;border:1px solid #2D5280;border-radius:16px;width:100%;max-width:800px;max-height:90vh;overflow-y:auto;padding:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid #2D5280">
+      <h3 id="edit-modal-title" style="color:#E8F4FF;font-size:16px;margin:0;display:flex;align-items:center;gap:.5rem">
+        <i class="fa-solid fa-pen-to-square" style="color:#0EA5E9"></i> تعديل السجل
+      </h3>
+      <button onclick="closeModal()" style="background:none;border:none;color:#93C5FD;cursor:pointer;font-size:20px;line-height:1">✕</button>
+    </div>
+    <div id="edit-modal-body"></div>
+    <div style="display:flex;gap:10px;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid #2D5280">
+      <button id="edit-modal-save" style="background:#059669;color:#fff;border:none;border-radius:9px;padding:10px 24px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">
+        <i class="fa-solid fa-cloud-arrow-up"></i> حفظ التعديلات
+      </button>
+      <button onclick="closeModal()" style="background:#162E4D;color:#D4EBFF;border:1.5px solid #2D5280;border-radius:9px;padding:10px 20px;font-family:inherit;font-size:14px;cursor:pointer">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL SUPPRESSION ══ -->
+<div id="delete-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:1rem">
+  <div style="background:#1E3A5F;border:1px solid #ef4444;border-radius:16px;width:100%;max-width:460px;padding:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <i class="fa-solid fa-triangle-exclamation fa-2x" style="color:#ef4444"></i>
+      <h3 style="color:#E8F4FF;font-size:16px;margin:.8rem 0 .4rem">تأكيد الحذف</h3>
+      <p id="delete-modal-text" style="color:#93C5FD;font-size:13px;line-height:1.6"></p>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button id="delete-modal-confirm" style="background:#ef4444;color:#fff;border:none;border-radius:9px;padding:10px 24px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">
+        <i class="fa-solid fa-trash"></i> تأكيد الحذف
+      </button>
+      <button onclick="closeDeleteModal()" style="background:#162E4D;color:#D4EBFF;border:1.5px solid #2D5280;border-radius:9px;padding:10px 20px;font-family:inherit;font-size:14px;cursor:pointer">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwRPk-UYwULsN4XbhErSFU3QRJXCTp0AEismpNVveqZo8YSG3fCr0RNgaZhuylv6NCC/exec";
+
+/* ══ Données Google Sheets ══ */
+const SHEETS_MAP = {
+  apprentis:   {sheet:'Apprentis_Suivi',   tbl:'tbl-apprentis',   kpi:'data-kpi-apprentis'},
+  assiduite:   {sheet:'Assiduite_Cours',   tbl:'tbl-assiduite',   kpi:'data-kpi-assiduite'},
+  budget:      {sheet:'Budget_Expenses',   tbl:'tbl-budget',      kpi:'data-kpi-budget'},
+  evaluations: {sheet:'Evaluations_Stages',tbl:'tbl-evaluations', kpi:'data-kpi-evaluations'},
+  centres:     {sheet:'Centres_Staff',     tbl:'tbl-centres',     kpi:'data-kpi-centres'},
+};
+let SHEETS_DATA = {};
+let apiKey = '';
+let aiHistory = [];
+
+try { apiKey = localStorage.getItem('rae2c_apikey') || ''; } catch(e){}
+if(apiKey) document.getElementById('api-notice').classList.add('hidden');
+
+/* ── Clock ── */
+function updateClock(){
+  const now = new Date();
+  document.getElementById('clock-badge').textContent =
+    now.toLocaleDateString('ar-MA',{weekday:'short',day:'numeric',month:'short'});
+}
+updateClock(); setInterval(updateClock, 60000);
+
+/* ── Navigation ── */
+const SECTION_TITLES = {
+  dashboard:'لوحة القيادة الشاملة والمؤشرات الاستراتيجية',
+  indicateurs:'إطار تتبع مؤشرات المشروع',
+  budget:'هيكل الميزانية الإجمالية — 1.200.000 درهم',
+  domaine1:'المجال 1 — مواكبة شبكة الثانويات الإعدادية',
+  domaine2:'المجال 2 — التأهيل التربوي والمهني بمراكز E2C',
+  domaine3:'المجال 3 — الإدماج وتتبع المتعلمين البعدي',
+  'form-apprentis':'استمارة تسجيل يافع(ة) جديد(ة)',
+  'form-assiduite':'سجل الغياب والحضور اليومي',
+  'form-budget-form':'رصد النفقات والفواتير',
+  'form-evaluations':'التقييم والإدماج المهني',
+  'form-centres':'هيكلة الأطر والمنشطين',
+  'data-apprentis':'📊 قائمة اليافعين المسجلين — بيانات حية من Google Sheets',
+  'data-assiduite':'📊 تقارير الحضور والغياب — بيانات حية',
+  'data-budget':'📊 تتبع النفقات الفعلية — بيانات حية',
+  'data-evaluations':'📊 تقارير التداريب والإدماج — بيانات حية',
+  'data-centres':'📊 بطاقات المنشطين والأطر — بيانات حية',
+  'test-sheets':'اختبار الاتصال المباشر بـ Google Sheets',
+  ai:'الوكيل الذكي IA — Assistant RAE2C',
+};
+
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if(sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('page-title').textContent = SECTION_TITLES[id] || '';
+  // Auto-charger les données Sheets si section data
+  const dataKey = id.replace('data-','');
+  if(SHEETS_MAP && SHEETS_MAP[dataKey] && !SHEETS_DATA[dataKey]){
+    loadSheet(dataKey);
+  }
+}
+
+/* ── Budget Data ── */
+const BUDGET = [
+  {label:'تعويضات الموارد البشرية',amount:270000,color:'#C0392B'},
+  {label:'بند الإطعام والتغذية',amount:350000,color:'#E67E22'},
+  {label:'مصاريف أخرى (قرب وماء وكهرباء)',amount:195000,color:'#8E44AD'},
+  {label:'تعزيز القدرات التنظيمية',amount:80000,color:'#2980B9'},
+  {label:'التنقل والزيارات الميدانية',amount:96000,color:'#16A085'},
+  {label:'التنسيق والمواكبة',amount:40000,color:'#27AE60'},
+  {label:'التواصل والتحسيس',amount:40000,color:'#F39C12'},
+  {label:'الإشراف والتتبع التربوي',amount:40000,color:'#2ECC71'},
+  {label:'المساعدة الاجتماعية',amount:45000,color:'#E74C3C'},
+  {label:'التكوين المستمر',amount:24000,color:'#3498DB'},
+  {label:'مسك المحاسبة',amount:20000,color:'#1ABC9C'},
+];
+const TOTAL = 1200000;
+
+function buildBudget(){
+  const viz = document.getElementById('budget-visual');
+  const tbody = document.getElementById('budget-tbody');
+  BUDGET.forEach(b => {
+    const pct = (b.amount/TOTAL*100).toFixed(1);
+    viz.innerHTML += `<div style="margin-bottom:6px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px">
+        <span>${b.label}</span>
+        <span style="font-weight:700">${pct}%</span>
+      </div>
+      <div style="height:8px;background:#e2e8f0;border-radius:100px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${b.color};border-radius:100px"></div>
+      </div>
+    </div>`;
+    tbody.innerHTML += `<tr>
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${b.color};margin-left:6px;vertical-align:middle"></span>${b.label}</td>
+      <td style="font-weight:700;text-align:left">${b.amount.toLocaleString('ar-MA')}</td>
+      <td><span class="tag" style="background:#f1f5f9;color:#64748b">${pct}%</span></td>
+    </tr>`;
+  });
+  tbody.innerHTML += `<tr style="background:#f8fafc;font-weight:900">
+    <td><strong>المجموع الإجمالي</strong></td>
+    <td style="font-weight:900;color:#C0392B;text-align:left">1.200.000</td>
+    <td><span class="tag badge-red">100%</span></td>
+  </tr>`;
+}
+buildBudget();
+
+/* ── Form Submit → Google Sheets ── */
+async function submitForm(event, sheetName){
+  event.preventDefault();
+  const form = event.target;
+  const fd = new FormData(form);
+  const data = {sheetName};
+  fd.forEach((v,k) => data[k] = v.trim ? v.trim() : v);
+
+  const btn = form.querySelector('button[type="submit"]');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
+  btn.disabled = true;
+
+  const result = await sendToSheets(data);
+
+  if(result.ok){
+    showToast('✅ تم الحفظ بنجاح في ' + sheetName);
+    showFormFeedback(form, 'success', '✅ تم تسجيل البيانات بنجاح في Google Sheets — ' + sheetName);
+    form.reset();
+    form.querySelectorAll('input[type="date"]').forEach(i => i.value = new Date().toISOString().split('T')[0]);
+    // Réinitialiser la photo si formulaire apprentis
+    if(sheetName === 'Apprentis_Suivi') clearPhoto();
+  } else {
+    showToast('⚠ خطأ في الإرسال — ' + result.error);
+    showFormFeedback(form, 'error', '⚠ فشل الإرسال: ' + result.error);
+  }
+  btn.innerHTML = orig;
+  btn.disabled = false;
+}
+
+/* ── Envoi vers Google Sheets (formulaire caché) ── */
+function sendToSheets(data){
+  return new Promise(function(resolve){
+    const action = data.action || 'write';
+    const url = WEB_APP_URL;
+
+    let iframe = document.getElementById('gs-iframe');
+    if(!iframe){
+      iframe = document.createElement('iframe');
+      iframe.id = 'gs-iframe';
+      iframe.name = 'gs-iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
+
+    const form = document.createElement('form');
+    form.method = 'GET';
+    form.action = url;
+    form.target = 'gs-iframe';
+
+    // Paramètre action
+    const actionInput = document.createElement('input');
+    actionInput.type = 'hidden';
+    actionInput.name = 'action';
+    actionInput.value = action;
+    form.appendChild(actionInput);
+
+    // Paramètre data (JSON complet)
+    const dataInput = document.createElement('input');
+    dataInput.type = 'hidden';
+    dataInput.name = 'data';
+    dataInput.value = JSON.stringify(data);
+    form.appendChild(dataInput);
+
+    document.body.appendChild(form);
+
+    const timer = setTimeout(function(){
+      form.remove();
+      resolve({ok: true});
+    }, 5000);
+
+    iframe.onload = function(){
+      clearTimeout(timer);
+      form.remove();
+      resolve({ok: true});
+    };
+
+    form.submit();
+  });
+}
+
+function showFormFeedback(form, type, msg){
+  let fb = form.querySelector('.form-feedback');
+  if(!fb){ fb = document.createElement('div'); fb.className='form-feedback'; form.appendChild(fb); }
+  fb.style.cssText = `margin-top:.8rem;padding:.9rem 1.1rem;border-radius:10px;font-size:13.5px;font-weight:600;
+    background:${type==='success'?'#0d3528':'#3d0f0f'};
+    color:${type==='success'?'#6ee7b7':'#fca5a5'};
+    border:1px solid ${type==='success'?'#059669':'#ef4444'};
+    display:flex;align-items:center;gap:.5rem`;
+  fb.innerHTML = msg;
+  setTimeout(()=>{ if(fb) fb.style.opacity='0'; setTimeout(()=>fb.remove(),500); }, 5000);
+}
+
+/* ── Test de connexion Google Sheets ── */
+async function testConnection(){
+  const btn = document.getElementById('test-conn-btn');
+  const status = document.getElementById('test-conn-status');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الاختبار...';
+  btn.disabled = true;
+  status.innerHTML = '<div style="color:#93C5FD;font-size:12.5px;margin-top:.5rem">⏳ إرسال بيانات الاختبار...</div>';
+
+  const testData = {
+    sheetName: 'Apprentis_Suivi',
+    'الاسم الكامل': '🧪 TEST — ' + new Date().toLocaleTimeString('fr-MA'),
+    'الهاتف': '0600000000',
+    'المركز المحلي': 'مركز ميدلت',
+    'الجنس': 'أنثى',
+    'السن': '17',
+    'المؤسسة الأصلية': 'إعدادية العياشي',
+    'تاريخ الانضمام': new Date().toISOString().split('T')[0],
+    'التخصص المهني المستهدف': 'اختبار تلقائي',
+    'وضعية المواظبة': 'منتظم',
+    'ملاحظات': 'سطر اختبار — يمكن حذفه'
+  };
+
+  const result = await sendToSheets(testData);
+
+  btn.innerHTML = '<i class="fa-solid fa-plug"></i> اختبار الاتصال';
+  btn.disabled = false;
+
+  if(result.ok){
+    status.innerHTML = `
+      <div style="background:#0d3528;border:1px solid #059669;border-radius:10px;padding:1rem 1.2rem;margin-top:.8rem">
+        <div style="font-size:15px;font-weight:900;color:#6ee7b7;margin-bottom:.4rem">✅ تم الإرسال بنجاح !</div>
+        <div style="font-size:12.5px;color:#34d399">تحقق من آخر صف في فيشة <b>Apprentis_Suivi</b></div>
+        <a href="https://docs.google.com/spreadsheets/d/1S8-3yEk8_6K9b1gEwdzMyk061JXXygrrT2726OXDBI4/edit" target="_blank"
+          style="display:inline-block;margin-top:.7rem;background:#059669;color:#fff;padding:7px 18px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none">
+          <i class="fa-solid fa-table-cells"></i> فتح Google Sheets للتحقق
+        </a>
+      </div>`;
+    showToast('✅ الاتصال يعمل — تحقق من Sheets');
+  } else {
+    status.innerHTML = `
+      <div style="background:#3d0f0f;border:1px solid #ef4444;border-radius:10px;padding:1rem 1.2rem;margin-top:.8rem">
+        <div style="font-size:15px;font-weight:900;color:#fca5a5;margin-bottom:.4rem">❌ فشل الإرسال</div>
+        <div style="font-size:12.5px;color:#fca5a5">${result.error}</div>
+      </div>`;
+  }
+}
+
+
+/* ══════════════════════════════════════════
+   EXPLOITATION DES DONNÉES GOOGLE SHEETS
+   ══════════════════════════════════════════ */
+
+/* ── Charger les données d'une feuille ── */
+function loadSheet(key){
+  const cfg = SHEETS_MAP[key];
+  if(!cfg) return;
+  const tbl = document.getElementById(cfg.tbl);
+  tbl.innerHTML = '<div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>جاري تحميل البيانات من Google Sheets...</div>';
+
+  const cbName = 'gs_read_' + Date.now();
+  const url = WEB_APP_URL + '?action=read&sheet=' + encodeURIComponent(cfg.sheet) + '&callback=' + cbName;
+
+  window[cbName] = function(response){
+    delete window[cbName];
+    if(response && response.status === 'ok'){
+      SHEETS_DATA[key] = response.data;
+      renderTable(key, response.data, response.headers);
+      renderKPI(key, response.data, response.headers);
+    } else {
+      tbl.innerHTML = `<div style="text-align:center;padding:2rem;color:#fca5a5">
+        <i class="fa-solid fa-triangle-exclamation fa-2x"></i><br><br>
+        خطأ في تحميل البيانات<br>
+        <small style="color:#93C5FD">تحقق من Apps Script — ${response ? response.message : 'لا استجابة'}</small>
+      </div>`;
+    }
+    const s = document.querySelector('script[src*="gs_read"]');
+    if(s) s.remove();
+  };
+
+  const script = document.createElement('script');
+  script.src = url;
+  script.onerror = function(){
+    delete window[cbName];
+    tbl.innerHTML = `<div style="text-align:center;padding:2rem;color:#fca5a5">
+      <i class="fa-solid fa-wifi fa-2x"></i><br><br>
+      تعذّر الاتصال — يرجى تحديث Apps Script لإضافة دعم القراءة
+      <br><br>
+      <button onclick="loadSheet('${key}')" class="btn-secondary" style="font-size:12px">
+        <i class="fa-solid fa-rotate"></i> إعادة المحاولة
+      </button>
+    </div>`;
+  };
+  document.head.appendChild(script);
+
+  // Fallback timeout 12s
+  setTimeout(function(){
+    if(window[cbName]){
+      delete window[cbName];
+      if(tbl.innerHTML.includes('fa-spin')){
+        tbl.innerHTML = `<div style="text-align:center;padding:2rem;color:#fca5a5">
+          انتهت مدة الانتظار — <button onclick="loadSheet('${key}')" class="btn-secondary" style="font-size:12px"><i class="fa-solid fa-rotate"></i> إعادة</button>
+        </div>`;
+      }
+    }
+  }, 12000);
+}
+
+/* ── Rendu du tableau ── */
+function renderTable(key, rows, headers){
+  const tbl = document.getElementById(SHEETS_MAP[key].tbl);
+  if(!rows || rows.length === 0){
+    tbl.innerHTML = '<div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-inbox fa-2x"></i><br><br>لا توجد بيانات بعد</div>';
+    return;
+  }
+
+  // Colonnes à afficher (max 8 pour lisibilité)
+  const displayHeaders = headers.filter(h => h !== 'الطابع الزمني').slice(0,8);
+  const dateHeader = 'الطابع الزمني';
+
+  let html = `<table><thead><tr>
+    <th>#</th><th>${dateHeader}</th>
+    ${displayHeaders.map(h=>'<th>'+h+'</th>').join('')}
+  </tr></thead><tbody>`;
+
+  rows.forEach(function(row, i){
+    const ts = row[dateHeader] || '—';
+    const cells = displayHeaders.map(function(h){
+      const val = row[h] || '—';
+      // Colorer certaines valeurs
+      if(h === 'الصورة'){
+        if(val && val.startsWith('data:image')){
+          return `<td><img src="${val}" style="width:40px;height:50px;object-fit:cover;border-radius:6px;border:1.5px solid #2D5280;cursor:pointer" onclick="openPhotoModal('${val.substring(0,30)}...')" title="عرض الصورة"></td>`;
+        }
+        return '<td><span style="color:#3d6080;font-size:11px">—</span></td>';
+      }
+      if(h === 'حالة الحضور'){
+        if(val === 'حاضر(ة)') return '<td><span class="tag" style="background:#0d3528;color:#6ee7b7">'+val+'</span></td>';
+        if(val.includes('بدون')) return '<td><span class="tag" style="background:#3d0f0f;color:#fca5a5">'+val+'</span></td>';
+        return '<td><span class="tag" style="background:#3d2a00;color:#fcd34d">'+val+'</span></td>';
+      }
+      if(h === 'وضعية المواظبة'){
+        if(val === 'منتظم') return '<td><span class="tag" style="background:#0d3528;color:#6ee7b7">'+val+'</span></td>';
+        return '<td><span class="tag" style="background:#3d2a00;color:#fcd34d">'+val+'</span></td>';
+      }
+      if(h === 'المبلغ') return '<td><b style="color:#fcd34d">'+val+' د</b></td>';
+      return '<td>'+val+'</td>';
+    }).join('');
+    html += `<tr data-row='${JSON.stringify(row)}'><td style="color:#64A0D0">${i+1}</td><td style="font-size:11px;color:#64A0D0">${ts}</td>${cells}</tr>`;
+  });
+
+  html += '</tbody></table>';
+  tbl.innerHTML = html;
+}
+
+/* ── KPI cards dynamiques ── */
+function renderKPI(key, rows, headers){
+  const kpiEl = document.getElementById(SHEETS_MAP[key].kpi);
+  if(!kpiEl || !rows) return;
+
+  const total = rows.length;
+  let kpis = [];
+
+  if(key === 'apprentis'){
+    const centres = {};
+    rows.forEach(r=>{ const c=r['المركز المحلي']||'غير محدد'; centres[c]=(centres[c]||0)+1; });
+    const topCentre = Object.entries(centres).sort((a,b)=>b[1]-a[1])[0];
+    const filles = rows.filter(r=>r['الجنس']==='أنثى').length;
+    kpis = [
+      {label:'إجمالي المسجلين',val:total,color:'#0EA5E9',icon:'fa-users'},
+      {label:'الإناث',val:filles + ' ('+Math.round(filles/total*100)+'%)',color:'#ec4899',icon:'fa-venus'},
+      {label:'الذكور',val:(total-filles)+' ('+Math.round((total-filles)/total*100)+'%)',color:'#7C3AED',icon:'fa-mars'},
+      {label:'المركز الأكثر',val:topCentre?topCentre[0].replace('مركز ',''):'—',color:'#059669',icon:'fa-school'},
+    ];
+  } else if(key === 'assiduite'){
+    const presents = rows.filter(r=>r['حالة الحضور']==='حاضر(ة)').length;
+    const absents = rows.filter(r=>r['حالة الحضور']&&r['حالة الحضور'].includes('بدون')).length;
+    const excuses = rows.filter(r=>r['حالة الحضور']&&r['حالة الحضور'].includes('بعذر')).length;
+    kpis = [
+      {label:'إجمالي السجلات',val:total,color:'#0EA5E9',icon:'fa-calendar'},
+      {label:'حضور',val:presents,color:'#059669',icon:'fa-circle-check'},
+      {label:'غياب بعذر',val:excuses,color:'#D97706',icon:'fa-clock'},
+      {label:'غياب بدون عذر',val:absents,color:'#ef4444',icon:'fa-circle-xmark'},
+    ];
+  } else if(key === 'budget'){
+    const total_dh = rows.reduce((s,r)=>s+parseFloat(r['المبلغ']||0),0);
+    const bunds = {};
+    rows.forEach(r=>{ const b=r['بند المصرف']||'غير محدد'; bunds[b]=(bunds[b]||0)+parseFloat(r['المبلغ']||0); });
+    const topBund = Object.entries(bunds).sort((a,b)=>b[1]-a[1])[0];
+    kpis = [
+      {label:'عدد العمليات',val:total,color:'#0EA5E9',icon:'fa-receipt'},
+      {label:'إجمالي النفقات',val:total_dh.toLocaleString('fr-MA')+' د',color:'#ef4444',icon:'fa-coins'},
+      {label:'المتبقي من الميزانية',val:(1200000-total_dh).toLocaleString('fr-MA')+' د',color:'#059669',icon:'fa-piggy-bank'},
+      {label:'البند الأعلى',val:topBund?topBund[0].substring(0,20):'—',color:'#D97706',icon:'fa-chart-bar'},
+    ];
+  } else if(key === 'evaluations'){
+    const integres = rows.filter(r=>r['آفاق الإدماج']&&!r['آفاق الإدماج'].includes('تقييم')).length;
+    kpis = [
+      {label:'إجمالي التداريب',val:total,color:'#0EA5E9',icon:'fa-briefcase'},
+      {label:'في مسار الإدماج',val:integres,color:'#059669',icon:'fa-handshake'},
+      {label:'قيد التقييم',val:total-integres,color:'#D97706',icon:'fa-hourglass'},
+      {label:'نسبة الإدماج',val:total?Math.round(integres/total*100)+'%':'—',color:'#7C3AED',icon:'fa-percent'},
+    ];
+  } else if(key === 'centres'){
+    const specs = [...new Set(rows.map(r=>r['التخصص']).filter(Boolean))];
+    kpis = [
+      {label:'إجمالي المنشطين',val:total,color:'#0EA5E9',icon:'fa-chalkboard-user'},
+      {label:'التخصصات',val:specs.length,color:'#059669',icon:'fa-layer-group'},
+      {label:'التعويض الشهري (د)',val:'3.000',color:'#D97706',icon:'fa-money-bill'},
+      {label:'المراكز المغطاة',val:'4',color:'#7C3AED',icon:'fa-school'},
+    ];
+  }
+
+  kpiEl.innerHTML = kpis.map(k=>`
+    <div style="background:#162E4D;border:1px solid #2D5280;border-radius:10px;padding:.9rem 1.1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+        <i class="fa-solid ${k.icon}" style="color:${k.color};font-size:18px"></i>
+      </div>
+      <div style="font-size:20px;font-weight:900;color:${k.color}">${k.val}</div>
+      <div style="font-size:11px;color:#93C5FD;margin-top:2px">${k.label}</div>
+    </div>`).join('');
+}
+
+/* ── Rendu du tableau avec modification et suppression ── */
+function renderTable(key, rows, headers){
+  const tbl = document.getElementById(SHEETS_MAP[key].tbl);
+  if(!rows || rows.length === 0){
+    tbl.innerHTML = '<div style="text-align:center;padding:2rem;color:#93C5FD"><i class="fa-solid fa-inbox fa-2x"></i><br><br>لا توجد بيانات بعد</div>';
+    return;
+  }
+
+  // Stocker les données avec index pour modification
+  SHEETS_DATA[key] = rows;
+  const displayHeaders = headers.filter(h => h !== 'الطابع الزمني').slice(0, 8);
+
+  let html = `<table id="tbl-inner-${key}"><thead><tr>
+    <th>#</th><th>الطابع الزمني</th>
+    ${displayHeaders.map(h=>'<th>'+h+'</th>').join('')}
+    <th style="text-align:center">الإجراءات</th>
+  </tr></thead><tbody>`;
+
+  rows.forEach(function(row, i){
+    const ts = row['الطابع الزمني'] || '—';
+    const cells = displayHeaders.map(function(h){
+      const val = row[h] || '—';
+      if(h==='حالة الحضور'){
+        if(val==='حاضر(ة)') return '<td><span class="tag" style="background:#0d3528;color:#6ee7b7">'+val+'</span></td>';
+        if(val.includes('بدون')) return '<td><span class="tag" style="background:#3d0f0f;color:#fca5a5">'+val+'</span></td>';
+        return '<td><span class="tag" style="background:#3d2a00;color:#fcd34d">'+val+'</span></td>';
+      }
+      if(h==='وضعية المواظبة'){
+        if(val==='منتظم') return '<td><span class="tag" style="background:#0d3528;color:#6ee7b7">'+val+'</span></td>';
+        return '<td><span class="tag" style="background:#3d2a00;color:#fcd34d">'+val+'</span></td>';
+      }
+      if(h==='المبلغ') return '<td><b style="color:#fcd34d">'+val+' د</b></td>';
+      return '<td>'+val+'</td>';
+    }).join('');
+
+    html += `<tr id="row-${key}-${i}" data-idx="${i}">
+      <td style="color:#64A0D0;font-weight:700">${i+1}</td>
+      <td style="font-size:11px;color:#64A0D0">${ts}</td>
+      ${cells}
+      <td style="text-align:center;white-space:nowrap">
+        <button onclick="openEditModal('${key}',${i})"
+          style="background:#0EA5E9;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px;margin-left:4px" title="تعديل">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        <button onclick="confirmDelete('${key}',${i})"
+          style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px" title="حذف">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  tbl.innerHTML = html;
+}
+
+/* ══ MODAL D'ÉDITION ══ */
+function openEditModal(key, idx){
+  const row = SHEETS_DATA[key][idx];
+  const cfg = SHEETS_MAP[key];
+  const allKeys = Object.keys(row).filter(k => k !== 'الطابع الزمني');
+
+  const fields = allKeys.map(function(k){
+    const val = row[k] || '';
+    return `<div class="field">
+      <label>${k}</label>
+      <input type="text" id="edit-field-${k.replace(/\s/g,'_')}" value="${val.replace(/"/g,'&quot;')}" placeholder="${k}">
+    </div>`;
+  }).join('');
+
+  const modal = document.getElementById('edit-modal');
+  document.getElementById('edit-modal-title').textContent = 'تعديل السجل #' + (idx+1) + ' — ' + cfg.sheet;
+  document.getElementById('edit-modal-body').innerHTML = `<div class="form-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">${fields}</div>`;
+  document.getElementById('edit-modal-save').onclick = function(){ saveEdit(key, idx, allKeys); };
+  modal.style.display = 'flex';
+}
+
+function closeModal(){
+  document.getElementById('edit-modal').style.display = 'none';
+}
+
+function saveEdit(key, idx, allKeys){
+  const row = SHEETS_DATA[key][idx];
+  const cfg = SHEETS_MAP[key];
+  const updated = Object.assign({}, row);
+
+  allKeys.forEach(function(k){
+    const inp = document.getElementById('edit-field-' + k.replace(/\s/g,'_'));
+    if(inp) updated[k] = inp.value;
+  });
+
+  // Mettre à jour dans Apps Script via update action
+  updated.sheetName = cfg.sheet;
+  updated.__rowIndex = idx + 2; // +2 car ligne 1 = headers, +1 pour index 0-based
+
+  const saveBtn = document.getElementById('edit-modal-save');
+  const origTxt = saveBtn.innerHTML;
+  saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+  saveBtn.disabled = true;
+
+  sendToSheets(Object.assign({}, updated, {action:'update', sheetName: cfg.sheet, __rowIndex: idx+2}))
+    .then(function(){
+      SHEETS_DATA[key][idx] = updated;
+      renderTable(key, SHEETS_DATA[key], Object.keys(row));
+      renderKPI(key, SHEETS_DATA[key], Object.keys(row));
+      closeModal();
+      showToast('✅ تم تحديث السجل #' + (idx+1) + ' بنجاح');
+    })
+    .catch(function(){
+      saveBtn.innerHTML = origTxt;
+      saveBtn.disabled = false;
+      showToast('⚠ حدث خطأ أثناء الحفظ');
+    });
+}
+
+function confirmDelete(key, idx){
+  const row = SHEETS_DATA[key][idx];
+  const nom = row['الاسم الكامل'] || row['الاسم'] || row['المنشط'] || 'هذا السجل';
+
+  document.getElementById('delete-modal-text').textContent = 'هل تريد حذف سجل: ' + nom + ' ؟ لا يمكن التراجع عن هذا الإجراء.';
+  document.getElementById('delete-modal-confirm').onclick = function(){ doDelete(key, idx); };
+  document.getElementById('delete-modal').style.display = 'flex';
+}
+
+function closeDeleteModal(){
+  document.getElementById('delete-modal').style.display = 'none';
+}
+
+function doDelete(key, idx){
+  const cfg = SHEETS_MAP[key];
+  closeDeleteModal();
+
+  const btn = document.getElementById('delete-modal-confirm');
+
+  sendToSheets({action:'delete', sheetName: cfg.sheet, __rowIndex: idx+2})
+    .then(function(){
+      SHEETS_DATA[key].splice(idx, 1);
+      const headers = SHEETS_DATA[key].length > 0 ? Object.keys(SHEETS_DATA[key][0]) : [];
+      renderTable(key, SHEETS_DATA[key], headers);
+      renderKPI(key, SHEETS_DATA[key], headers);
+      showToast('🗑 تم حذف السجل بنجاح');
+    });
+}
+
+/* ══════════════════════════════════════════
+   EXPORT EXCEL (CSV → XLS natif)
+   ══════════════════════════════════════════ */
+
+const SHEET_LABELS = {
+  apprentis:   'اليافعون_المسجلون',
+  assiduite:   'الحضور_والغياب',
+  budget:      'النفقات_الفعلية',
+  evaluations: 'التداريب_والإدماج',
+  centres:     'المنشطون_والأطر'
+};
+
+function exportExcel(key){
+  const rows = SHEETS_DATA[key];
+  if(!rows || rows.length === 0){ showToast('⚠ لا توجد بيانات للتصدير'); return; }
+
+  const headers = Object.keys(rows[0]);
+  const label   = SHEET_LABELS[key] || key;
+
+  // Construire le contenu HTML tableau (Excel ouvre les .xls HTML)
+  let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+    xmlns:x="urn:schemas-microsoft-com:office:excel"
+    xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="UTF-8">
+  <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets>
+  <x:ExcelWorksheet><x:Name>${label}</x:Name>
+  <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+  </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+  </head><body>
+  <table border="1">
+    <thead><tr style="background:#1B3461;color:#fff;font-weight:bold">
+      ${headers.map(h=>`<th>${h}</th>`).join('')}
+    </tr></thead>
+    <tbody>
+      ${rows.map((row,i)=>`<tr style="background:${i%2===0?'#EFF6FF':'#fff'}">
+        ${headers.map(h=>`<td>${row[h]||''}</td>`).join('')}
+      </tr>`).join('')}
+    </tbody>
+  </table>
+  </body></html>`;
+
+  const blob = new Blob(['\ufeff'+html], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `RAE2C_${label}_${new Date().toLocaleDateString('fr-MA').replace(/\//g,'-')}.xls`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`✅ تم تصدير ${rows.length} سجل إلى Excel`);
+}
+
+/* ══════════════════════════════════════════
+   GRAPHIQUES DYNAMIQUES DEPUIS LES DONNÉES
+   ══════════════════════════════════════════ */
+
+const activeCharts = {}; // stocker les instances Chart.js pour destroy
+
+function toggleCharts(key){
+  const el = document.getElementById('charts-'+key);
+  if(!el) return;
+  const visible = el.style.display !== 'none';
+  el.style.display = visible ? 'none' : 'block';
+  if(!visible && SHEETS_DATA[key]){
+    renderDynamicCharts(key, SHEETS_DATA[key]);
+  }
+}
+
+function renderDynamicCharts(key, rows){
+  // Charger Chart.js si pas encore là
+  if(!window.Chart){
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    s.onload = function(){ buildCharts(key, rows); };
+    document.head.appendChild(s);
+  } else {
+    buildCharts(key, rows);
+  }
+}
+
+function buildCharts(key, rows){
+  Chart.defaults.color = '#93C5FD';
+  Chart.defaults.borderColor = '#2D5280';
+  Chart.defaults.font.family = "'Tajawal',sans-serif";
+  Chart.defaults.font.size = 12;
+
+  function countBy(field){
+    const map = {};
+    rows.forEach(r=>{ const v=r[field]||'غير محدد'; map[v]=(map[v]||0)+1; });
+    return map;
+  }
+  function destroyChart(id){
+    if(activeCharts[id]){ activeCharts[id].destroy(); delete activeCharts[id]; }
+  }
+  const COLORS = ['#0EA5E9','#7C3AED','#059669','#D97706','#ef4444','#0D9488','#EC4899','#6366F1','#F59E0B'];
+
+  if(key === 'apprentis'){
+    // Genre
+    const genre = countBy('الجنس');
+    destroyChart('app-g');
+    const ctx1 = document.getElementById('chart-apprentis-gender');
+    if(ctx1){ activeCharts['app-g'] = new Chart(ctx1,{type:'doughnut',data:{
+      labels:Object.keys(genre),
+      datasets:[{data:Object.values(genre),backgroundColor:['#EC4899','#7C3AED'],borderWidth:3,borderColor:'#162E4D'}]
+    },options:{plugins:{legend:{position:'bottom',labels:{padding:10}}},cutout:'60%'}}); }
+
+    // Centre
+    const centre = countBy('المركز المحلي');
+    destroyChart('app-c');
+    const ctx2 = document.getElementById('chart-apprentis-centre');
+    if(ctx2){ activeCharts['app-c'] = new Chart(ctx2,{type:'bar',data:{
+      labels:Object.keys(centre).map(l=>l.replace('مركز ','')),
+      datasets:[{label:'المستفيدون',data:Object.values(centre),backgroundColor:COLORS,borderRadius:6}]
+    },options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:'#2D5280'}},x:{grid:{display:false}}}}}); }
+
+    // Assiduité
+    const assim = countBy('وضعية المواظبة');
+    destroyChart('app-a');
+    const ctx3 = document.getElementById('chart-apprentis-assiduite');
+    if(ctx3){ activeCharts['app-a'] = new Chart(ctx3,{type:'pie',data:{
+      labels:Object.keys(assim),
+      datasets:[{data:Object.values(assim),backgroundColor:['#059669','#D97706','#ef4444'],borderWidth:3,borderColor:'#162E4D'}]
+    },options:{plugins:{legend:{position:'bottom',labels:{padding:8}}}}}); }
+
+  } else if(key === 'assiduite'){
+    // États
+    const etats = countBy('حالة الحضور');
+    destroyChart('ass-e');
+    const ctx1 = document.getElementById('chart-assiduite-etat');
+    if(ctx1){ activeCharts['ass-e'] = new Chart(ctx1,{type:'doughnut',data:{
+      labels:Object.keys(etats),
+      datasets:[{data:Object.values(etats),backgroundColor:['#059669','#D97706','#ef4444','#0EA5E9'],borderWidth:3,borderColor:'#162E4D'}]
+    },options:{plugins:{legend:{position:'bottom',labels:{padding:8}}},cutout:'55%'}}); }
+
+    // Par centre
+    const centres = countBy('المركز');
+    destroyChart('ass-c');
+    const ctx2 = document.getElementById('chart-assiduite-centre');
+    if(ctx2){ activeCharts['ass-c'] = new Chart(ctx2,{type:'bar',data:{
+      labels:Object.keys(centres).map(l=>l.replace('مركز ','')),
+      datasets:[{label:'السجلات',data:Object.values(centres),backgroundColor:COLORS,borderRadius:6}]
+    },options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#2D5280'}},x:{grid:{display:false}}}}}); }
+
+  } else if(key === 'budget'){
+    // Par bund
+    const bunds = {};
+    rows.forEach(r=>{ const b=r['بند المصرف']||'غير محدد'; bunds[b]=(bunds[b]||0)+parseFloat(r['المبلغ']||0); });
+    destroyChart('bud-b');
+    const ctx1 = document.getElementById('chart-budget-bund');
+    if(ctx1){ activeCharts['bud-b'] = new Chart(ctx1,{type:'doughnut',data:{
+      labels:Object.keys(bunds).map(l=>l.length>18?l.substring(0,18)+'…':l),
+      datasets:[{data:Object.values(bunds),backgroundColor:COLORS,borderWidth:2,borderColor:'#162E4D'}]
+    },options:{plugins:{legend:{position:'bottom',labels:{padding:6,font:{size:10}}}},cutout:'50%'}}); }
+
+    // Par centre
+    const centresBud = {};
+    rows.forEach(r=>{ const c=r['المركز']||'مشترك'; centresBud[c]=(centresBud[c]||0)+parseFloat(r['المبلغ']||0); });
+    destroyChart('bud-c');
+    const ctx2 = document.getElementById('chart-budget-centre');
+    if(ctx2){ activeCharts['bud-c'] = new Chart(ctx2,{type:'bar',data:{
+      labels:Object.keys(centresBud).map(l=>l.replace('مركز ','')),
+      datasets:[{label:'المبلغ (درهم)',data:Object.values(centresBud),backgroundColor:COLORS,borderRadius:6}]
+    },options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#2D5280'},ticks:{callback:v=>v.toLocaleString('fr-MA')}},x:{grid:{display:false}}}}}); }
+
+  } else if(key === 'evaluations'){
+    // Intégration
+    const integ = countBy('آفاق الإدماج');
+    destroyChart('ev-i');
+    const ctx1 = document.getElementById('chart-eval-integration');
+    if(ctx1){ activeCharts['ev-i'] = new Chart(ctx1,{type:'doughnut',data:{
+      labels:Object.keys(integ).map(l=>l.length>22?l.substring(0,22)+'…':l),
+      datasets:[{data:Object.values(integ),backgroundColor:COLORS,borderWidth:2,borderColor:'#162E4D'}]
+    },options:{plugins:{legend:{position:'bottom',labels:{padding:6,font:{size:10}}}},cutout:'50%'}}); }
+
+    // Évaluation
+    const ratings = countBy('تقييم المشغل');
+    destroyChart('ev-r');
+    const ctx2 = document.getElementById('chart-eval-rating');
+    if(ctx2){ activeCharts['ev-r'] = new Chart(ctx2,{type:'bar',data:{
+      labels:Object.keys(ratings),
+      datasets:[{label:'العدد',data:Object.values(ratings),backgroundColor:['#059669','#0EA5E9','#D97706','#ef4444','#94a3b8'],borderRadius:6}]
+    },options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:'#2D5280'}},x:{grid:{display:false}}}}}); }
+  }
+}
+
+// Reconstruire les graphiques à chaque rechargement
+const _origRenderKPI = renderKPI;
+function renderKPI(key, rows, headers){
+  _origRenderKPI(key, rows, headers);
+  const chartEl = document.getElementById('charts-'+key);
+  if(chartEl && chartEl.style.display !== 'none'){
+    buildCharts(key, rows);
+  }
+}
+function advancedSearch(key){
+  const searchVal = (document.getElementById('filter-'+key)||{value:''}).value.toLowerCase();
+  const centreVal = (document.getElementById('filter-centre-'+key)||{value:''}).value;
+  const etatVal   = (document.getElementById('filter-etat-'+key)||{value:''}).value;
+
+  const tbody = document.querySelector('#tbl-inner-'+key+' tbody');
+  if(!tbody) return;
+
+  let visible = 0;
+  tbody.querySelectorAll('tr').forEach(function(tr){
+    const txt = tr.textContent.toLowerCase();
+    const ok1 = !searchVal || txt.includes(searchVal);
+    const ok2 = !centreVal || txt.includes(centreVal);
+    const ok3 = !etatVal   || txt.includes(etatVal);
+    const show = ok1 && ok2 && ok3;
+    tr.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+
+  // Afficher le nombre de résultats
+  const counter = document.getElementById('search-count-'+key);
+  if(counter) counter.textContent = visible + ' نتيجة';
+}
+
+// Relier les filtres à advancedSearch
+function filterTable(key){ advancedSearch(key); }
+
+/* ══════════════════════════════════════
+   GESTION PHOTO — Apprentis_Suivi
+   ══════════════════════════════════════ */
+function handlePhotoSelect(input){
+  if(input.files && input.files[0]) processPhoto(input.files[0]);
+}
+function handlePhotoDrop(e){
+  e.preventDefault();
+  document.getElementById('photo-drop-zone').style.borderColor='#2D5280';
+  const file = e.dataTransfer.files[0];
+  if(file && file.type.startsWith('image/')) processPhoto(file);
+}
+function processPhoto(file){
+  if(file.size > 2*1024*1024){ showToast('⚠ الصورة أكبر من 2MB'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    // ضغط الصورة قبل التخزين
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const MAX_W = 150, MAX_H = 190;
+      let w = img.width, h = img.height;
+      if(w > MAX_W){ h = Math.round(h*MAX_W/w); w = MAX_W; }
+      if(h > MAX_H){ w = Math.round(w*MAX_H/h); h = MAX_H; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.75);
+
+      document.getElementById('photo-preview').src = compressed;
+      document.getElementById('photo-preview-wrap').style.display = 'flex';
+      document.getElementById('photo-drop-zone').style.display = 'none';
+      document.getElementById('photo-base64-input').value = compressed;
+      document.getElementById('photo-status').style.display = 'block';
+      const kb = Math.round(compressed.length*0.75/1024);
+      document.getElementById('photo-status-text').textContent = file.name + ' — ' + kb + ' KB (مضغوطة) ✅';
+      showToast('✅ تم تحميل الصورة وضغطها');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearPhoto(){
+  document.getElementById('photo-base64-input').value = '';
+  document.getElementById('photo-preview').src = '';
+  document.getElementById('photo-preview-wrap').style.display = 'none';
+  document.getElementById('photo-drop-zone').style.display = 'flex';
+  document.getElementById('photo-status').style.display = 'none';
+  document.getElementById('photo-input').value = '';
+}
+
+function openPhotoModal(src){
+  // Trouver la vraie src complète dans SHEETS_DATA
+  const rows = SHEETS_DATA['apprentis'] || [];
+  let fullSrc = src;
+  rows.forEach(r=>{ if(r['الصورة'] && r['الصورة'].startsWith('data:image')) fullSrc = r['الصورة']; });
+
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;cursor:pointer';
+  modal.innerHTML = `<div style="position:relative;max-width:90vw;max-height:90vh">
+    <img src="${fullSrc}" style="max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.8)">
+    <button style="position:absolute;top:-14px;right:-14px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;line-height:1" onclick="this.closest('div').parentElement.remove()">✕</button>
+  </div>`;
+  modal.onclick = function(e){ if(e.target===modal) modal.remove(); };
+  document.body.appendChild(modal);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ── API Key ── */
+function saveApiKey(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k.startsWith('sk-ant-')){showToast('⚠ مفتاح غير صالح — يجب أن يبدأ بـ sk-ant-');return;}
+  apiKey = k;
+  try{localStorage.setItem('rae2c_apikey',k);}catch(e){}
+  document.getElementById('api-notice').classList.add('hidden');
+  showToast('✅ تم تفعيل الوكيل الذكي بنجاح');
+}
+
+/* ── AI Chat ── */
+function addMsg(html, role){
+  const msgs = document.getElementById('ai-messages');
+  const d = document.createElement('div');
+  d.className = 'ai-bubble ' + role;
+  d.innerHTML = html;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendAI(){
+  const inp = document.getElementById('ai-input');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  addMsg(text.replace(/</g,'&lt;'), 'user');
+  if(!apiKey){
+    document.getElementById('api-notice').classList.remove('hidden');
+    addMsg('⚠ يرجى إدخال مفتاح Anthropic API أولاً لتفعيل الوكيل الذكي.', 'bot');
+    return;
+  }
+  const thinking = document.createElement('div');
+  thinking.className = 'ai-thinking';
+  thinking.textContent = '● يحلل ● يستشير ● يصيغ...';
+  document.getElementById('ai-messages').appendChild(thinking);
+  aiHistory.push({role:'user',content:text});
+  const sysPrompt = `أنت وكيل ذكاء اصطناعي متخصص في دعم شبكة RAE2C لمدارس الفرصة الثانية الجيل الجديد بإقليم ميدلت، المغرب.
+البيانات السياقية للمشروع:
+- عدد المراكز: 4 مراكز (ميدلت، أيت امغار، أيت ازدك، امرصيد)
+- الإعداديات الشريكة: 8 إعداديات (مولاي يوسف، العياشي، مولاي ارشيد، الشهداء، الحسن الداخل بميدلت — أيت امغار — القيروان بأيت ازدك — بوعياش بامرصيد)
+- الميزانية الإجمالية: 1.200.000 درهم / 9 أشهر
+- عدد المنشطين: 10 منشطين (3000 درهم/شهر)
+- المستفيدون المستهدفون: 120 يافع/ة
+- الموسم: 2025-2026 (أكتوبر إلى يونيو)
+- المجالات الثلاثة: 1) اليقظة التربوية بالإعداديات 2) التأهيل بمراكز E2C 3) الإدماج والتتبع البعدي
+- الشركاء: وزارة التربية الوطنية، OFPPT، ANAPEC، ICECD، غرف الصناعة التقليدية
+- هدف الإدماج: 80% من الخريجين
+أجب باللغة العربية بأسلوب مهني ومختصر. ساعد في تحليل المؤشرات، وضع التقارير، تتبع التقدم، والتوجيه الاستراتيجي.`;
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:900,system:sysPrompt,messages:aiHistory})
+    });
+    thinking.remove();
+    if(!res.ok){
+      const err = await res.json().catch(()=>({}));
+      addMsg('⚠ خطأ: '+(err?.error?.message||'HTTP '+res.status),'bot');
+      if(res.status===401){apiKey='';try{localStorage.removeItem('rae2c_apikey');}catch(e){}document.getElementById('api-notice').classList.remove('hidden');}
+      return;
+    }
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'حدث خطأ في الرد.';
+    aiHistory.push({role:'assistant',content:reply});
+    addMsg(reply.replace(/\n/g,'<br>').replace(/</g,'&lt;').replace(/&lt;br>/g,'<br>'), 'bot');
+  }catch(err){
+    thinking.remove();
+    addMsg('⚠ تعذّر الاتصال — تأكد من صحة المفتاح وأن المتصفح يسمح بالطلبات الخارجية.','bot');
+  }
+}
+
+/* ══════════════════════════════════════
+   MOBILE — Sidebar drawer
+   ══════════════════════════════════════ */
+function toggleSidebar(){
+  const aside = document.getElementById('main-sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const isOpen = aside.classList.contains('open');
+  if(isOpen){ closeSidebar(); } else { openSidebar(); }
+}
+function openSidebar(){
+  document.getElementById('main-sidebar').classList.add('open');
+  document.getElementById('sidebar-overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeSidebar(){
+  document.getElementById('main-sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+// Fermer sidebar après clic nav sur mobile
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if(window.innerWidth <= 640){ closeSidebar(); }
+  });
+});
+
+// Fermer sidebar si redimensionnement vers desktop
+window.addEventListener('resize', function(){
+  if(window.innerWidth > 640){ closeSidebar(); }
+});
+
+
+window.addEventListener('load', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach(i => i.value = today);
+});
+</script>
+</body>
+</html>
